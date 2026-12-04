@@ -1,3 +1,16 @@
+# RoughCert-SPX v4.0.1
+
+The manuscript sources are prepared for *Quantitative Finance*; the code, the results and every printed number are
+those of v4.0.0.
+
+* `manuscript/qf.tex`: Quantitative Finance edition with the Taylor & Francis class `rQUF2e.cls` and the reference
+  style `rQUF.bst` (author template, unchanged), an abstract under 200 words, six keywords, JEL codes, a word count and the
+  Taylor & Francis declaration headings. The 2014 class replaces the LaTeX kernel's `\document` and `\enddocument`;
+  `qf.tex` keeps the current kernel's commands so that the class compiles with current LaTeX.
+* `manuscript/sections/00_abstract_body.tex`: the shortened abstract, shared by every edition.
+* The computational protocol appears in the supplement. The two companion VIX inputs used in E6 are included in results/companion_v5. The QF manuscript uses the current kernel's page output routine and numbered submission pages.
+* The supplement reads its cross-references from `qf.aux`; the numbers are the same in every edition.
+
 # RoughCert-SPX v4.0.0
 
 This release accompanies the article *RoughCert-SPX: Certified pricing and exact-reference calibration audits for rough volatility on SPX options*. It contains release v3.0.0 (experiments E1-E6) and the calibration

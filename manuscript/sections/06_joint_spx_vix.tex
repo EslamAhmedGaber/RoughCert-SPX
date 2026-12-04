@@ -13,9 +13,9 @@ VIX payoffs depend only on $W^{(1)}$, so the VIX futures and the VIX smile slope
 
 \input{tables/tab_e6_joint}%
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_e6_joint_spx_vix.pdf}
+  \includegraphics[width=\ifdefined\QFFigureWidth\QFFigureWidth\else\textwidth\fi]{figures/fig_e6_joint_spx_vix.pdf}
   \caption{Joint SPX--VIX audit at $H=0.10$, $T=0.25$, $\xi_0=0.235^2$. (a) Arb-certified VIX smiles from \RoughCert{} \CompanionTag{} for Pure~BDG6 and Mixed~Scen.~1. (b) $65{,}536$-path \RCBridge{} SPX smiles at $\rho=-0.85$ (filled: asymptotic envelope; open: diagnostic).}
   \label{fig:e6_joint}
 \end{figure}

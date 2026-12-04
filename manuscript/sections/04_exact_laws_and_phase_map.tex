@@ -18,9 +18,9 @@ On the rough Stein--Stein law we run coupled dyadic grids $n\in\{32,64,128,256\}
 
 \input{tables/tab_e1_rss}%
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_e1_exact_rss.pdf}
+  \includegraphics[width=\ifdefined\QFFigureWidth\QFFigureWidth\else\textwidth\fi]{figures/fig_e1_exact_rss.pdf}
   \caption{Exact-law validation on correlated rough Stein--Stein ($H=0.10$, $T=0.5$, $\rho=-0.7$). (a) IV bias across strikes at $n=32$ and $n=256$ against the $M=\EOneRSSMop$ Fourier reference. (b) Maximum smile IV bias across dyadic levels for \RCCE{}, left-point and the Jensen-$J$ ablation, with reference slopes.}
   \label{fig:e1_rss}
 \end{figure}
@@ -37,9 +37,9 @@ Three observations follow.
 
 We compute \emph{Arb-certified} \RCDet{} ATM brackets on a $\ETwoGridNH\times\ETwoGridNEta$ grid of $H\in\{0.05,\allowbreak 0.07,\allowbreak 0.10,\allowbreak 0.15,\allowbreak 0.20,\allowbreak 0.30,\allowbreak 0.40,\allowbreak 0.45\}$ and dimensionless vol-of-vol $\eta_{\mathrm{eff}}=\eta T^H\in[0.02,1.50]$ ($T=0.25$, $\xi_0=0.04$), and locate the $10\bps$, $25\bps$ and $50\bps$ boundaries by $\ETwoBisectSteps$-step bisection (resolution $\ETwoBisectTol$; each boundary is the last certified point) for $\rho=0$ (two-moment bound, Proposition~\ref{prop:twomoment}), $\rho=-0.5$ and $\rho=-0.9$ (Theorem~\ref{thm:put_lipschitz}). Figure~\ref{fig:e2_phase} shows the certifiability landscape, and Table~\ref{tab:e2_spotlights} pairs \RCDet{} with \RCBridge{} in seven spotlight regimes S1--S7.
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig_e2_phase_map.pdf}
+  \includegraphics[width=\ifdefined\QFFigureWidth\QFFigureWidth\else\textwidth\fi]{figures/fig_e2_phase_map.pdf}
   \caption{Deterministic certifiability phase map (ATM, $T=0.25$, $\xi_0=0.04$). (a) Certified IV width against $\eta T^H$ for $\rho=0$ (Proposition~\ref{prop:twomoment}), $\rho=-0.5$ and $\rho=-0.9$ (Theorem~\ref{thm:put_lipschitz}). (b) Certified $25\bps$ and $50\bps$ boundaries across $H$.}
   \label{fig:e2_phase}
 \end{figure}
@@ -54,4 +54,4 @@ Experiment~E2 settles the hypothesis quantitatively.
 \end{enumerate}
 A code-disjoint recomputation with the exact formulas (checks I1--I2, Supplementary Table~\sref{tab:s_checks}) confirms that every stored Arb bracket contains the exact-formula bracket and that the exact ATM width at the stored $25\bps$ boundary points for $H=0.10$ and $H=0.30$ is at most $\IndepETwoMaxExactWidth\bps$. The Arb brackets are wider than the exact-formula brackets by $\ETwoArbOverheadMin$--$\ETwoArbOverheadMax\%$, mostly in the $\rho=0$ spotlights, where the box enclosure of $\Var(I_T)$ enters the two-moment bound.
 
-\FloatBarrier
+\ifdefined\QFFigureWidth\else\FloatBarrier\fi

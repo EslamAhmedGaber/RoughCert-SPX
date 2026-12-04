@@ -28,7 +28,7 @@ with the engine's own standard error, and its success criterion (sensitivity and
 steps for left-point Euler, \RCCE{} and the hybrid scheme), before any rough Bergomi fit was computed. The rough Bergomi
 panel, and the hybrid scheme, which played no part in the design, are therefore an out-of-sample test.
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering
 \caption{Rule~\eqref{eq:refinement_rule}: detected material shifts (sensitivity) and correctly unflagged fits
 (specificity), as session counts. rSS: rough Stein--Stein design data with the reference standard error; rB:
@@ -38,9 +38,9 @@ pre-registered rough Bergomi test with the engine's own standard error.}
 \resizebox{\linewidth}{!}{\input{tables/tab_er3_diag}}%
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_er3_diagnostic.pdf}
+\includegraphics[width=\ifdefined\QFFigureWidth\QFFigureWidth\else\linewidth\fi]{figures/fig_er3_diagnostic.pdf}
 \caption{Refinement statistic against the true 16-step shift, both in bid--ask standard errors, per interior
 session and engine; dotted lines at 1.96. (a)~Rough Stein--Stein design data, reference standard error. (b)~Rough
 Bergomi test, engine's own standard error. Values below 0.05 sit at the axis edge.}

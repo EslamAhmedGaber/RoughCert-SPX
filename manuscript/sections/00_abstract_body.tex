@@ -1,0 +1,13 @@
+Rough volatility models are calibrated by simulation, so time-stepping error can enter the fitted parameters. We develop \RoughCertSPX{}, which certifies S\&P~500 (SPX)
+option prices under correlated rough volatility where possible, bounds the simulation error elsewhere, and measures
+how discretisation error enters calibrated parameters. A two-field error ledger gives \ArbBits-bit Arb price brackets
+and certified kernel gaps; smoothing the leverage integral by conditional expectation provably removes a fraction of
+order $n^{-2H}$ of its quadratic variation. Exact-bridge envelopes benchmark six published pricing families. The
+calibration audit uses \ErOneHist{} sessions of one-month SPX options from 2022 and an independent 2023 session, with
+exact rough Stein--Stein fits and verified 256-step rough Bergomi fits as references. At 16 steps, left-point Euler
+moves the calibrated spot--volatility correlation beyond its bid--ask resolution on \ErOneMatLPSixteen\% of rough
+Stein--Stein sessions, and the hybrid scheme on \ErTwoMatHYSixteen\% of rough Bergomi sessions. Validation by the
+calibrating engine hides these shifts. Exact conditional expectation of the integrated variance removes
+\ErOneCERedMin--\ErOneCERedMax\% and \ErTwoCERedHYMin--\ErTwoCERedHYMax\% of them, and a two-grid rule fixed before
+the rough Bergomi fits detects \ErThreeTPHY{} of \ErThreeMatNHY{} material hybrid-scheme shifts without a reference,
+with \ErThreeFPHY{} false alarms in \ErThreeNonNHY{} fits.

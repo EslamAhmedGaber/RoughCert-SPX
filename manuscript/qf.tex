@@ -1,0 +1,157 @@
+% RoughCert-SPX, Quantitative Finance edition: Taylor & Francis class rQUF2e.cls (v2.1, author template, unchanged),
+% author-date references (rQUF.bst) and Taylor & Francis declaration headings. Same sections, numbers and figures as
+% main.tex (Elsevier editions). Build: pdflatex qf; in supplement/ pdflatex supplement (it reads qf.aux); here
+% bibtex qf and pdflatex qf twice; then pdflatex supplement twice.
+% rQUF2e.cls (2014) replaces \document and \enddocument with copies of the 2014 LaTeX kernel, which stop current LaTeX
+% with "Extra \endgroup". The class file stays unchanged: keep the current kernel's two commands and re-add the
+% class's two lines in the .aux file (last page for the running head, end of the draft question mark).
+\makeatletter\let\QFkernelOutputPage\@outputpage\makeatother
+\let\QFkernelDocument\document
+\let\QFkernelEndDocument\enddocument
+\documentclass{rQUF2e}
+\makeatletter\let\@outputpage\QFkernelOutputPage\makeatother
+\let\document\QFkernelDocument
+\let\enddocument\QFkernelEndDocument
+\makeatletter
+\AtEndDocument{\if@filesw\immediate\write\@mainaux{\string\endpage{\thepage}}\immediate\write\@mainaux{\string\questionmark{}}\fi}
+\makeatother
+\setlength{\paperwidth}{8.5in}\setlength{\paperheight}{11in}% letterpaper, the class default (unset by the class)
+\makeatletter\def\draftnote{{\footnotesize\jobtag}\hfill}\makeatother% draft header without build date and file name
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+% natbib (authoryear, round brackets, QF punctuation) is loaded by rQUF2e.cls.
+\usepackage{graphicx,booktabs,xcolor,array}% captions in the class's own style ("Table 1." / "Figure 1.")
+\usepackage{placeins,needspace}
+\usepackage{enumerate}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{6}
+\makeatletter
+\setlength{\@fptop}{0pt}\setlength{\@fpsep}{14pt plus 2pt}\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\makeatletter
+\def\ps@plain{\let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\g@addto@macro\normalsize{\abovedisplayskip=9pt plus 2pt minus 2pt
+  \belowdisplayskip=9pt plus 2pt minus 2pt
+  \abovedisplayshortskip=6pt plus 2pt minus 2pt
+  \belowdisplayshortskip=6pt plus 2pt minus 2pt}
+\makeatother
+\pagestyle{plain}
+\addtolength{\topmargin}{-14pt}
+\setlength{\footskip}{23pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\QFFigureWidth}{0.90\linewidth}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\definecolor{cosblue}{HTML}{1F4E8C}
+\usepackage{xurl}
+\usepackage{xr-hyper}
+\externaldocument[S-]{supplement/supplement}% supplementary section, table and figure numbers (build the supplement first)
+\newcommand{\sref}[1]{\ref*{S-#1}}
+\usepackage[colorlinks=true,linkcolor=cosblue,citecolor=cosblue,urlcolor=cosblue]{hyperref}
+\hypersetup{
+  pdftitle={RoughCert-SPX: Certified pricing and exact-reference calibration audits for rough volatility on SPX options},
+  pdfauthor={Eslam Ahmed; Mohamed A. El-Beltagy; Ahmed Etman; Sroor M. Elnady}
+}
+\newenvironment{widealgorithm}[1][tp]{\begin{algorithm}[#1]}{\end{algorithm}}
+\newcommand{\TCsep}{\qquad}\newcommand{\TCsepq}{\quad}\newcommand{\TCrel}{}\newcommand{\TCbr}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\RoughCert}{\textsf{RoughCert}}
+\newcommand{\RoughCertSPX}{\textsf{RoughCert-SPX}}
+\newcommand{\RCDet}{\textsf{RoughCert-SPX-Det}}
+\newcommand{\RCCE}{\textsf{RoughCert-SPX-CE}}
+\newcommand{\RCBridge}{\textsf{RoughCert-SPX-Bridge}}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\IV}{\mathrm{IV}}
+\newcommand{\bps}{\ensuremath{\,\mathrm{bps}}}
+% Companion release cited as a working paper and software release (never as published work).
+\newcommand{\ReleaseTag}{v3.0.0}
+\newcommand{\ReleaseURL}{https://github.com/EslamAhmedGaber/RoughCert-SPX/releases/tag/v3.0.0}
+\newcommand{\ProtocolLocation}{Supplementary Section~\sref{sec:s_protocol}}
+\newcommand{\CompanionTag}{v5.0.0}
+% Companion v5 inputs are distributed in results/companion_v5 of the SPX archive.
+% Release holding the calibration-audit materials (protocols, scripts, per-session outputs, number generator).
+\newcommand{\AuditTag}{v4.0.1}
+\newcommand{\AuditURL}{https://github.com/EslamAhmedGaber/RoughCert-SPX/releases/tag/v4.0.1}
+\input{tables/spx_numbers}%
+\input{tables/lead_numbers}%
+\input{tables/word_count}%
+% Taylor & Francis declaration headings (sections/09_declarations.tex).
+\newcommand{\DeclCRediTHead}{Author contributions}
+\newcommand{\DeclCOIHead}{Disclosure statement}
+\newcommand{\DeclCOIText}{The authors report there are no competing interests to declare.}
+\newcommand{\DeclDataHead}{Data availability statement}
+\newcommand{\DeclAIHead}{Declaration of generative AI use}
+
+\begin{document}
+\title{RoughCert-SPX: Certified pricing and exact-reference calibration audits for rough volatility on SPX options}
+\author{ESLAM AHMED$^{\ast}$\dag, MOHAMED A. EL-BELTAGY\dag, AHMED ETMAN\dag{} and SROOR M. ELNADY\ddag\S
+\thanks{$^\ast$Corresponding author. Email: eslamahmed@eng.cu.edu.eg}\\
+\affil{\dag Engineering Mathematics and Physics Department, Faculty of Engineering, Cairo University, Giza 12613, Egypt\\
+\ddag School of Aeronautics and Astronautics, Zhejiang University, Hangzhou 310027, China\\
+\S Center for Research on Microgrids, Huanjiang Laboratory, Zhuji 311800, China}
+\received{Word count: \WordCount}}
+\maketitle
+
+\begin{abstract}
+\input{sections/00_abstract_body}%
+\end{abstract}
+
+\begin{keywords}
+Rough volatility; SPX options; Calibration; Discretisation error; Monte Carlo; Interval arithmetic
+\end{keywords}
+
+\begin{classcode}
+C63; G13
+\end{classcode}
+
+\input{sections/01_introduction}%
+\input{sections/02_setting_twofield}%
+\input{sections/03_deterministic_vs_bridge}%
+\input{sections/04_exact_laws_and_phase_map}%
+\input{sections/05_kernel_audit_and_benchmarks}%
+\input{sections/06_joint_spx_vix}%
+\input{sections/05c_audit_design}%
+\input{sections/05d_results_rss}%
+\input{sections/05e_results_rbergomi}%
+\input{sections/05f_diagnostic}%
+\input{sections/07_conclusions}%
+\input{sections/09_declarations}%
+
+{\small
+\setlength{\bibsep}{3pt}
+\bibliographystyle{rQUF}
+\bibliography{references}
+}
+
+\appendix
+\makeatletter\renewcommand{\p@section}{\appendixname~}\makeatother
+\input{sections/A_proofs}%
+% The computational protocol appears in the online supplement.
+\end{document}

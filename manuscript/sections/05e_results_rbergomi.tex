@@ -9,7 +9,7 @@ left-point Euler, \RCCE{}, the Jensen-J ablation and the hybrid scheme with two 
 \citep{BennedsenLundePakkanen2017,McCrickerdPakkanen2018}, the established simulation scheme for rough Bergomi.
 Table~\ref{tab:er2_shifts} and Figure~\ref{fig:er2} summarise the interior sessions.
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering
 \caption{Mean shift $\hat\rho_{\text{engine}}-\hat\rho_{\text{ref}}$ in rough Bergomi over \ErTwoInterior{}
 interior sessions; reference \RCCE{} at 256 steps. Twin: reference prices as targets; Market: observed quotes; \%:
@@ -19,9 +19,9 @@ sessions whose market shift exceeds 1.96 bid--ask standard errors.}
 \input{tables/tab_er2_shifts}%
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_er2_audit.pdf}
+\includegraphics[width=\ifdefined\QFFigureWidth\QFFigureWidth\else\linewidth\fi]{figures/fig_er2_audit.pdf}
 \caption{Rough Bergomi audit on \ErTwoInterior{} SPXW sessions. (a)~Twin shifts, 95\% block-bootstrap
 intervals; band, $\pm1.96$ median bid--ask standard errors. (b)~Sessions with material market shifts. (c)~Held-out
 error: own-engine score (open), reference repricing (filled), reference fit (dotted). (d)~Hybrid at 16 steps, market

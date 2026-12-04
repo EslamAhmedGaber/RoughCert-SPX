@@ -1,16 +1,22 @@
-\section*{CRediT authorship contribution statement}
+% Headings follow the venue; the defaults are Elsevier's, qf.tex sets the Taylor & Francis ones.
+\providecommand{\DeclCRediTHead}{CRediT authorship contribution statement}
+\providecommand{\DeclCOIHead}{Declaration of competing interest}
+\providecommand{\DeclCOIText}{The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
+\providecommand{\DeclDataHead}{Data and code availability}
+\providecommand{\DeclAIHead}{Declaration of generative AI and AI-assisted technologies in the writing process}
+\section*{\DeclCRediTHead}
 \textbf{Eslam Ahmed:} Writing -- original draft, Visualization, Software, Methodology, Data curation, Conceptualization.
 \textbf{Mohamed A. El-Beltagy:} Supervision, Conceptualization, Methodology, Validation, Data curation, Writing -- review \& editing.
 \textbf{Ahmed Etman:} Writing -- review \& editing, Validation, Software, Formal analysis, Data curation.
 \textbf{Sroor M. Elnady:} Writing -- review \& editing, Validation, Software, Formal analysis, Data curation.
 
-\section*{Declaration of competing interest}
-The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+\section*{\DeclCOIHead}
+\DeclCOIText
 
 \section*{Funding}
 This work was supported by the Science, Technology \& Innovation Funding Authority (STDF), Egypt, under the Basic Sciences Grant, Project ID 50925. The funder had no role in the study design, analysis and interpretation, manuscript preparation or decision to submit the work for publication.
 
-\section*{Data and code availability}
+\section*{\DeclDataHead}
 The calibration audit (Sections~\ref{sec:audit_design}--\ref{sec:diagnostic}) uses the free July--December 2022 SPXW
 end-of-day sample of \href{https://historicaldata.net/options.html}{HistoricalData.net} and the 25~August 2023
 \href{https://datashop.cboe.com/option-eod-summary}{Cboe DataShop sample}; readers can obtain both archives from the
@@ -18,9 +24,9 @@ suppliers. The \href{\AuditURL}{RoughCert-SPX \AuditTag{} release} contains the 
 code, the hashed study protocols, all scripts, the per-session fits and replicate fits, and the generator of every
 number in Sections~\ref{sec:audit_design}--\ref{sec:diagnostic}. Experiments E1--E6 use the benchmark inputs archived
 with the \href{\ReleaseURL}{RoughCert-SPX \ReleaseTag{} release}, and Experiment~E6 also uses VIX inputs from the
-\href{\CompanionURL}{companion release} \citep{AhmedEtAl2026RoughCert}. \ref{app:repro} describes the computational
+companion working paper, whose two input files are included in the SPX archive under \texttt{results/companion\_v5} \citep{AhmedEtAl2026RoughCert}. \ProtocolLocation{} describes the computational
 protocol.
 
-\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+\section*{\DeclAIHead}
 The authors used ChatGPT and Claude to improve the readability of the manuscript. They reviewed and edited the text and
 take full responsibility for the published work.

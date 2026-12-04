@@ -7,7 +7,7 @@ because the one-month smile is steeper than the model can produce at $H=0.10$; t
 reported separately in Supplementary Sections~\sref{sec:s_bound} and~\sref{sec:s_cboe}. Table~\ref{tab:er1_shifts} and Figure~\ref{fig:er1} summarise the
 interior sessions.
 
-\begin{table}[t]
+\begin{table}[!tbp]
 \centering
 \caption{Mean shift $\hat\rho_{\text{engine}}-\hat\rho_{\text{exact}}$ in rough Stein--Stein over
 \ErOneInterior{} interior sessions. Twin: exact prices as targets; Market: observed quotes; \%: sessions whose market
@@ -17,9 +17,9 @@ shift exceeds 1.96 bid--ask standard errors.}
 \resizebox{\linewidth}{!}{\input{tables/tab_er1_shifts}}%
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[!tbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_er1_audit.pdf}
+\includegraphics[width=\ifdefined\QFFigureWidth\QFFigureWidth\else\linewidth\fi]{figures/fig_er1_audit.pdf}
 \caption{Rough Stein--Stein audit on \ErOneInterior{} SPXW sessions. (a)~Twin shifts with 95\% block-bootstrap
 intervals; band, $\pm1.96$ median bid--ask standard errors. (b)~Sessions with material market shifts. (c)~Held-out
 error: own-engine score (open) and exact repricing (filled); dotted, exact fit. (d)~\RCCE{} 16-step loss against the

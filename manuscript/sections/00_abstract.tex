@@ -1,24 +1,8 @@
 \begin{abstract}
-Rough volatility models are calibrated by simulation, and the engine's time-stepping error can pass into the
-fitted parameters, where validation with the same engine misses it. We develop \RoughCertSPX{}, which
-certifies S\&P~500 (SPX) option prices under correlated rough volatility where possible, bounds the simulation error elsewhere,
-and measures how discretisation error enters calibrated parameters. A two-field
-error ledger with a Put-Lipschitz bound gives \ArbBits-bit Arb price brackets and certified kernel gaps for Markovian
-and hybrid schemes; smoothing the leverage integral by conditional expectation provably removes a fraction of order
-$n^{-2H}$ of its quadratic variation. Exact-bridge envelopes benchmark six published pricing families and set
-certified VIX-option smiles beside SPX skews. The audit uses \ErOneHist{} sessions of one-month SPX options from 2022
-and an independent 2023 session, with exact rough Stein--Stein fits and verified 256-step rough Bergomi fits as references. At 16 steps, left-point Euler moves the calibrated spot--volatility correlation beyond its
-bid--ask resolution on \ErOneMatLPSixteen\% of rough Stein--Stein sessions, and the hybrid scheme on
-\ErTwoMatHYSixteen\% of rough Bergomi sessions; known-parameter twins show the shift is first order in the
-time step. Validation by the calibrating engine hides the shift, and on steep-smile rough Stein--Stein
-sessions the optimiser exploits it. Exact conditional expectation of the integrated variance removes \ErOneCERedMin--\ErOneCERedMax\%
-and \ErTwoCERedHYMin--\ErTwoCERedHYMax\% of these shifts, and a two-grid refinement rule fixed before the rough Bergomi fits
-detects \ErThreeTPHY{} of \ErThreeMatNHY{} material hybrid-scheme shifts without any reference, with \ErThreeFPHY{}
-false alarms in \ErThreeNonNHY{} fits.
+\input{sections/00_abstract_body}%
 \end{abstract}
 
 \begin{keyword}
 Rough volatility \sep SPX options \sep Calibration \sep Discretisation error \sep Monte Carlo \sep Interval arithmetic
-\sep Fredholm determinant
 \MSC[2020] 91G20 \sep 91G60 \sep 65C05 \sep 60G22 \sep 65G30
 \end{keyword}

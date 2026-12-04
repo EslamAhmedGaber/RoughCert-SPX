@@ -1,7 +1,7 @@
-# RoughCert-SPX: code and data (v4.0.0)
+# RoughCert-SPX: code and data (v4.0.1)
 
 Code, archived results and manuscript sources for *RoughCert-SPX: Certified pricing and exact-reference calibration audits for rough volatility on SPX options* (Eslam Ahmed, Mohamed A. El-Beltagy, Ahmed Etman,
-Sroor M. Elnady). Release v4.0.0 contains release v3.0.0 (experiments E1-E6) and the calibration audit of
+Sroor M. Elnady). Release v4.0.1 contains release v3.0.0 (experiments E1-E6) and the calibration audit of
 Sections 7-10 of the article (studies ER1-ER3, folder `audit/`). Every number, table and figure of the article is
 generated from the archived results by the scripts listed below.
 
@@ -13,7 +13,7 @@ generated from the archived results by the scripts listed below.
 | `scripts/` | Experiment drivers E1-E6, verification scripts, number/table/figure generators of E1-E6 |
 | `results/` | Archived results of every E1-E6 experiment and verification run (JSON) |
 | `audit/` | Calibration audit ER1-ER3: hashed protocols, scripts, per-session fits and replicate fits, number generator, figure scripts; see `audit/README.md` |
-| `manuscript/` | Modular LaTeX sources: `main.tex` (master), `one_column.tex`, `two_columns.tex`, `sections/`, `tables/` (generated), `figures/` (generated), `supplement/` |
+| `manuscript/` | Modular LaTeX sources: `qf.tex` (Quantitative Finance edition; `rQUF2e.cls` and `rQUF.bst` are the Taylor & Francis author template, unchanged), `main.tex` (master of the Elsevier editions `one_column.tex` and `two_columns.tex`), `sections/`, `tables/` (generated), `figures/` (generated), `supplement/` |
 
 ## Generators of the printed numbers, tables and figures
 
@@ -35,10 +35,10 @@ generated from the archived results by the scripts listed below.
 5. `audit/README.md` lists the audit checks that run from the archived results in minutes and the full recomputation
    from the suppliers' market data. The E1-E6 experiment drivers in `scripts/` rerun the experiments from fixed seeds
    (single thread; several hours in total).
-6. Manuscript: the article and the supplement read each other's labels. In `manuscript/` run `pdflatex one_column`;
-   in `manuscript/supplement/` run `pdflatex supplement` and `bibtex supplement`; back in `manuscript/` run
-   `bibtex one_column` and `pdflatex one_column` twice; then `pdflatex supplement` twice in `manuscript/supplement/`.
-   `two_columns.tex` follows the same sequence as `one_column.tex`.
+6. Manuscript: the article and the supplement read each other's labels. In `manuscript/` run `pdflatex qf`; in
+   `manuscript/supplement/` run `pdflatex supplement`; back in `manuscript/` run `bibtex qf` and `pdflatex qf` twice;
+   then `pdflatex supplement` twice in `manuscript/supplement/`. The Elsevier editions `one_column.tex` and
+   `two_columns.tex` then follow with `pdflatex`, `bibtex` and two more `pdflatex` runs each.
 
 ## Data
 
@@ -55,6 +55,5 @@ how to rebuild the selected quotes from the suppliers' archives, whose SHA-256 d
 * All runs use one thread per process (`OMP_NUM_THREADS = MKL_NUM_THREADS = OPENBLAS_NUM_THREADS = 1`) and fixed
   seeds recorded in the scripts and result files.
 
-Software and data releases: [v4.0.0](https://github.com/EslamAhmedGaber/RoughCert-SPX/releases/tag/v4.0.0) (this
-release), [v3.0.0](https://github.com/EslamAhmedGaber/RoughCert-SPX/releases/tag/v3.0.0). Companion working paper and
-software [v5.0.0](https://github.com/EslamAhmedGaber/RoughCert/releases/tag/v5.0.0). Code under the MIT License (`LICENSE`).
+Software and data releases: [v4.0.1](https://github.com/EslamAhmedGaber/RoughCert-SPX/releases/tag/v4.0.1) (this
+release), [v4.0.0](https://github.com/EslamAhmedGaber/RoughCert-SPX/releases/tag/v4.0.0), [v3.0.0](https://github.com/EslamAhmedGaber/RoughCert-SPX/releases/tag/v3.0.0). The two VIX input files from the companion working paper v5.0.0 are in [results/companion_v5](results/companion_v5). Code under the MIT License (`LICENSE`).
