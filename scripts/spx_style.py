@@ -146,7 +146,7 @@ def save_figure(fig, out_dir: Path, stem: str, also_png: bool = True) -> list[Pa
         out.save(pdf_path, garbage=4, deflate=True)
         paths = [pdf_path]
         if also_png:
-            png_dir = out_dir.parents[1] / "audit" / "figure_previews"
+            png_dir = out_dir.parents[1] / "figure_previews"
             png_dir.mkdir(parents=True, exist_ok=True)
             png_path = png_dir / f"{stem}.png"
             page.get_pixmap(matrix=fitz.Matrix(240 / 72, 240 / 72)).save(png_path)

@@ -8,6 +8,28 @@ Theorem~\ref{thm:homotopy} predicts regimes in which sampling-free Arb bounds su
   \item \RCBridge{}, labelled \emph{asymptotic-envelope statistical(0.95)} or \emph{diagnostic}: a nested, path-coupled multilevel RQMC pricer that separates sampling error from continuum bias through exact Schur-complement coarsening and contraction gates.
 \end{enumerate}
 
+Table~\ref{tab:epistemic_labels} defines the five labels; every theorem, table, figure and archive entry carries one of them.
+
+\begin{table}[t]
+\centering
+\caption{Epistemic status labels used throughout \RoughCertSPX{}.}
+\label{tab:epistemic_labels}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.40\linewidth} >{\raggedright\arraybackslash}p{0.29\linewidth} @{}}
+\toprule
+Status label & Guarantee & Where used \\
+\midrule
+\emph{Arb-certified} & Deterministic \ArbBits-bit outward-rounded ball enclosure; no sampling & \RCDet{} brackets; kernel $L^2$, $L^1$ and price-gap bounds \\
+\emph{exact-identity+quadrature} & Fourier or Riccati identity evaluated with an audited quadrature refinement & Heston, classical and rough Stein--Stein (E1) \\
+\emph{asymptotic-envelope statistical(0.95)} & Bonferroni-split Student-$t$ interval plus a geometric bias tail under the rate hypothesis of Theorem~\ref{thm:bridge_envelope}. The two-strike error budget is $0.10$ under its stated hypotheses & \RCBridge{} strikes in Theorem~\ref{thm:bridge_envelope}(i)--(ii) \\
+\emph{simulated-RQMC(0.95)}, \emph{MC(0.95)} & Single-grid sampling confidence interval; time-step bias excluded & \RCCE{}, BHT2020, MP2018, BB2023, HJMS2024 \\
+\emph{diagnostic} & No guarantee: non-contracting, sign-flipping or emerging increments, extrapolations and expansions & Theorem~\ref{thm:bridge_envelope}(iii) flags, Richardson, BG2012 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize\emph{Notes.} Arb inversion of a statistical price interval maps it to implied volatility without adding error and without changing its label. Errors of a method value $v$ against an enclosure $[L,U]$ are reported as $[\operatorname{dist}(v,[L,U]),\,\max(|v-L|,|v-U|)]$.}
+\end{table}
+
 \subsection{\RCDet{}: sharp two-moment bounds and Arb kernel audits}
 \label{sec:det}
 
@@ -75,7 +97,7 @@ Let $H\in(0,1/2)$, $\eta>0$, $\rho\in[-1,0)$ and flat $\xi_0>0$. Let $I_{\mathrm
 \end{enumerate}
 \end{proposition}
 
-Since leverage enters SPX prices at first order (Theorem~\ref{thm:homotopy}(b)), a first-order heuristic suggests that this attenuation biases prices at order $n^{-2H}$, which is slower than $\beta_{\mathrm{FSW}}(H)$ for every $H<1/2$. We do not prove a weak-error rate for the ablation. Experiment~E5 measures ablation rates at $K=1.06$ below those of \RCCE{} at every tested $H$, and every resolved ablation rate exceeds $2H$ (Section~\ref{sec:e5}), so the heuristic order is not observed on the tested grids. For Regime~A ($H=0.10$, $T=0.25$, $\eta=1.9$, $\rho=-0.9$), the exact deficit $\delta_n$ exceeds $\JenDefThirtyTwo\%$ at $n=32$ and $\JenDefFiveTwelve\%$ at $n=512$ (closed-form lower bounds $\JenLBThirtyTwo\%$ and $\JenLBFiveTwelve\%$), so $\rho_{\mathrm{eff}}=\RhoEffThirtyTwo$ at $n=32$ and $\RhoEffFiveTwelve$ at $n=512$ instead of $-0.9$ (Supplementary Table~S4). The design rule is: \emph{apply exact conditional expectation to the integrated-variance channel, which preserves $\E[I_{\mathrm{CE}}]=\E[I_T]$, and keep a leverage integral with exact local quadratic variation $\E[\sigma_i^2]=\xi_0(t_i)$.}
+Since leverage enters SPX prices at first order (Theorem~\ref{thm:homotopy}(b)), a first-order heuristic suggests that this attenuation biases prices at order $n^{-2H}$, which is slower than $\beta_{\mathrm{FSW}}(H)$ for every $H<1/2$. We do not prove a weak-error rate for the ablation. Experiment~E5 measures ablation rates at $K=1.06$ below those of \RCCE{} at every tested $H$, and every resolved ablation rate exceeds $2H$ (Section~\ref{sec:e5}), so the heuristic order is not observed on the tested grids. For Regime~A ($H=0.10$, $T=0.25$, $\eta=1.9$, $\rho=-0.9$), the exact deficit $\delta_n$ exceeds $\JenDefThirtyTwo\%$ at $n=32$ and $\JenDefFiveTwelve\%$ at $n=512$ (closed-form lower bounds $\JenLBThirtyTwo\%$ and $\JenLBFiveTwelve\%$), so $\rho_{\mathrm{eff}}=\RhoEffThirtyTwo$ at $n=32$ and $\RhoEffFiveTwelve$ at $n=512$ instead of $-0.9$ (Supplementary Table~\sref{tab:s_jensen_deficit}). The design rule is: \emph{apply exact conditional expectation to the integrated-variance channel, which preserves $\E[I_{\mathrm{CE}}]=\E[I_T]$, and keep a leverage integral with exact local quadratic variation $\E[\sigma_i^2]=\xi_0(t_i)$.}
 
 \subsection{\RCCE{} and \RCBridge{}: nested exact paths, pilot controls and envelope gates}
 \label{sec:bridge}
@@ -92,7 +114,7 @@ Following this rule, the primary estimator \RCCE{} pairs exact conditional expec
 \end{equation}
 Here $I_{\mathrm{CE}}^{(n)}=\sum_{q=1}^{2n} w_q \xi_0(s_q)\,\cE(\eta\hat{Y}_{s_q}^{(n)})$ uses two-point Gauss--Legendre quadrature per step, so $\E[I_{\mathrm{CE}}^{(n)}]$ equals the quadrature of $\int_0^T\xi_0(s)\dd s$ (exact for flat $\xi_0$), and $\E[F_T^{(n)}]=1$ for all $\rho\le0$. No correlation is attenuated because the leverage integral keeps $\E[v_{t_i}]=\xi_0(t_i)$. We do not assume a weak rate for \RCCE{}: Experiment~E5 measures it. For mixed rough Bergomi \eqref{eq:mixed_rbergomi}, $\E[v_s\mid\G_n]$ is the corresponding convex combination of the two Wick exponentials of $\hat{Y}_s^{(n)}$.
 
-\paragraph{Exact Schur-complement nested paths.}
+\paragraph{Exact Schur-complement nested paths}
 Following the multilevel coupling idea \citep{Giles2015MLMC}, for dyadic grids $n_0 < \dots < n_L$ ($n_\ell = 2^\ell n_0$, $L\ge 2$) we sample the exact Gaussian vector $(\Delta W^{(1)}, Y)\in\R^{2n_L}$ on the finest grid by block Schur-complement factorisation:
 \begin{enumerate}[1.]
   \item generate $\Delta W^{(1)}=B_{\mathrm{BB}}\,Z_1$ with a Brownian-bridge matrix $B_{\mathrm{BB}}$, so that the leading Sobol coordinates drive the coarse path modes \citep{BayerBenHammoudaTempone2020};
@@ -100,7 +122,7 @@ Following the multilevel coupling idea \citep{Giles2015MLMC}, for dyadic grids $
   \item restrict the same finest-grid path to every coarser grid $n_\ell$ by summing blocks of $2^{L-\ell}$ increments $\Delta W^{(1)}$ and subsampling $Y$. These are exact linear restrictions of the continuous path $(W^{(1)},Y)$, so every coarse marginal law is exact and consecutive levels are strongly coupled.
 \end{enumerate}
 
-\paragraph{Pilot-fitted exact zero-mean control bank.}
+\paragraph{Pilot-fitted exact zero-mean control bank}
 For scrambled Sobol RQMC \citep{Owen1995} (linear matrix scrambling with a random digital shift) with $R$ independent randomisations and antithetic pairing ($M=2n_{\mathrm{half}}$ paths per shift), we pair the Romano--Touzi payoff with a six-dimensional zero-mean control bank $X_{\mathrm{CV}}^{(n)}(K)\in\R^6$, which reduces to $I^{(n)}-\E[I^{(n)}]$ when $\rho=0$:
 \begin{enumerate}[(a)]
   \item \emph{three stopped-timer option controls.} For deterministic budgets $Q_m\in\{0.6,1.5,4.0\}\,\E[I_{\mathrm{left}}^{(n)}]$, $m=1,2,3$, step $i$ is included through the $\F_{t_i}^{W^{(1)}}$-measurable indicator $\alpha_i^{(m)} = \mathbf{1}_{\{\rho^2\Delta t\sum_{j=0}^{i} v_{t_j} \le Q_m\}}$. With $I_{\tau_m}^{(n)}=\Delta t\sum_{i=0}^{n-1}\alpha_i^{(m)} v_{t_i}$ (so $\rho^2 I_{\tau_m}^{(n)}\le Q_m$ a.s.) and $F_{\tau_m}^{(n)}=\exp(\rho\sum_{i=0}^{n-1}\alpha_i^{(m)}\sqrt{v_{t_i}}\,\Delta W_i^{(1)}\allowbreak-\tfrac12\rho^2 I_{\tau_m}^{(n)})$, the payoff
@@ -113,7 +135,7 @@ For scrambled Sobol RQMC \citep{Owen1995} (linear matrix scrambling with a rando
 \end{enumerate}
 The unbiasedness of \eqref{eq:stopped_timer} holds for any grid and any $Q_m>0$ by backward induction on the Black--Scholes Gaussian semigroup (Lemma~\ref{lem:stopped_cv} in \ref{app:proofs}). We estimate separate least-squares control weights $W_\ell$ for each level $C_\ell$ and weights $W_{\Delta,\ell}$ for each coupled difference $\Delta_\ell=C_\ell-C_{\ell-1}$ against $X_{\mathrm{CV}}^{(\ell)}-X_{\mathrm{CV}}^{(\ell-1)}$, using only $R_{\mathrm{pilot}}=2$ independent pilot shifts, and hold all weights fixed across the $R$ main shifts. Conditional on the pilot, the $R$ independent shift means are unbiased. Student calibration requires Gaussian shift means or a valid studentized limit. On Regime~A the bank reduces the variance of the coupled $64\to128$ increment by a factor of $\CVIncrVRFMin$--$\CVIncrVRFMax$ across the smile ($\CVIncrVRFATM$ at the money; archive \texttt{cv\_ablation.json}).
 
-\paragraph{Contraction gates and Arb IV/skew propagation.}
+\paragraph{Contraction gates and Arb IV/skew propagation}
 Let $\bar{C}_L(K)$ and $s_L(K)$ be the finest-level mean and standard error over the $R$ shifts, and $\bar{\Delta}_\ell(K)$ and $s_{\Delta,\ell}(K)$ those of the coupled increments $\Delta_\ell(K)$. Let $t\coloneqq t_{\alpha/4,R-1}$ be the Student-$t$ critical value that allocates $\alpha/2$ to the finest-level mean and $\alpha/2$ to the finest increment. Call $\Delta_\ell$ \emph{resolved} if $|\bar{\Delta}_\ell|>3s_{\Delta,\ell}$; for two independent increments each at signal-to-noise ratio three, the delta-method standard error of their log-ratio in base two is approximately $0.68$ (check~C7a). Write $r_{\mathrm{emp}}=|\bar{\Delta}_{L-1}|/|\bar{\Delta}_L|$, $\hat{\beta}_{\mathrm{pair}}=\log_2 r_{\mathrm{emp}}$ and $d_L^{\mathrm{hi}}=|\bar{\Delta}_L|+t\,s_{\Delta,L}$.
 
 \begin{assumption}[Shift calibration and refinement]\label{assump:shift} Conditional on independently fitted controls, both marginal Student intervals have their stated coverage, exactly for Gaussian shift means or asymptotically under a studentized central limit theorem. For rate consistency, the fitted levels tend to infinity and their increment estimates have vanishing relative errors.\end{assumption}

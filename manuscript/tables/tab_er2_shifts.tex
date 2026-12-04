@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{16 steps} & \multicolumn{3}{c}{32 steps} & \multicolumn{3}{c}{64 steps} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Engine & Twin & Market & \% & Twin & Market & \% & Twin & Market & \% \\
+\midrule
+Left-point Euler & $-$0.0708 & $-$0.0714 & 70 & $-$0.0361 & $-$0.0372 & 49 & $-$0.0159 & $-$0.0177 & 25 \\
+\RCCE{} & $-$0.0288 & $-$0.0300 & 33 & $-$0.0148 & $-$0.0163 & 19 & $-$0.0053 & $-$0.0073 & 11 \\
+Jensen-J ablation & 0.0040 & $-$0.0040 & 16 & 0.0092 & 0.0032 & 12 & 0.0110 & 0.0059 & 12 \\
+Hybrid ($\kappa=2$) & $-$0.0663 & $-$0.0671 & 67 & $-$0.0339 & $-$0.0373 & 46 & $-$0.0201 & $-$0.0201 & 26 \\
+\bottomrule
+\end{tabular}

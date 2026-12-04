@@ -1,0 +1,81 @@
+\section{Rough Bergomi: the hybrid scheme against a verified fine grid}
+\label{sec:er2}
+
+The rough Bergomi study uses every second session of the panel, \ErTwoHist{} dates fixed before any fit, and the Cboe
+session. On \ErTwoInterior{} dates the reference fit lies inside the parameter box; the other \ErTwoBound{}, whose reference
+fit reaches the correlation bound, and the Cboe session are reported in Supplementary Sections~\sref{sec:s_bound}
+and~\sref{sec:s_cboe}. Four engines are calibrated at 16, 32 and 64 steps:
+left-point Euler, \RCCE{}, the Jensen-J ablation and the hybrid scheme with two exact near-field lags
+\citep{BennedsenLundePakkanen2017,McCrickerdPakkanen2018}, the established simulation scheme for rough Bergomi.
+Table~\ref{tab:er2_shifts} and Figure~\ref{fig:er2} summarise the interior sessions.
+
+\begin{table}[t]
+\centering
+\caption{Mean shift $\hat\rho_{\text{engine}}-\hat\rho_{\text{ref}}$ in rough Bergomi over \ErTwoInterior{}
+interior sessions; reference \RCCE{} at 256 steps. Twin: reference prices as targets; Market: observed quotes; \%:
+sessions whose market shift exceeds 1.96 bid--ask standard errors.}
+\label{tab:er2_shifts}
+\small\setlength{\tabcolsep}{3.6pt}
+\input{tables/tab_er2_shifts}%
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_er2_audit.pdf}
+\caption{Rough Bergomi audit on \ErTwoInterior{} SPXW sessions. (a)~Twin shifts, 95\% block-bootstrap
+intervals; band, $\pm1.96$ median bid--ask standard errors. (b)~Sessions with material market shifts. (c)~Held-out
+error: own-engine score (open), reference repricing (filled), reference fit (dotted). (d)~Hybrid at 16 steps, market
+versus twin shift; filled, steep-smile sessions.}
+\label{fig:er2}
+\end{figure}
+
+\paragraph{The reference}
+Coarsening the 256-step reference to 128 steps changes $\hat\rho$ by \ErTwoRefMed{} in median, \ErTwoRefShare\% of the
+median bid--ask resolution \ErTwoBand, well within the pre-registered adequacy limit of 25\%. The change is systematic
+(mean \ErTwoRefMeanDiff, $t=\ErTwoRefT$, on the \ErTwoRefUsed{} sessions whose 128-step refit stays inside the box), so
+the reference retains a small first-order bias in the direction of the engine shifts. Refits at 512 steps on
+\ErTwoFiveTwelveN{} pre-registered sessions move $\hat\rho$ by at most \ErTwoFiveTwelveMaxInt{} with mixed signs on the
+sessions inside the box, and by \ErTwoFiveTwelveMax{} on one of the \ErTwoFiveTwelveBound{} at the correlation bound. Re-referencing every market shift to the extrapolated value
+$2\hat\rho_{256}-\hat\rho_{128}$ changes the material shares at 16 and 32 steps by at most two sessions
+(Supplementary Section~\sref{sec:s_ref_rb}), so the comparisons below measure engine error, not reference error.
+
+\paragraph{Known truth}
+On the twins, left-point Euler shifts the correlation by \ErTwoTwinLPSixteen{} at 16 steps, \ErTwoTwinLPThirtyTwo{}
+at 32 and \ErTwoTwinLPSixtyFour{} at 64, more than the rough Stein--Stein values at every grid. The hybrid scheme shifts it almost
+as much: \ErTwoTwinHYSixteen, \ErTwoTwinHYThirtyTwo{} and \ErTwoTwinHYSixtyFour. It samples the Volterra process exactly
+near the diagonal, but its integrated variance is the same left-point sum, which omits the dependence of the variance
+on the Brownian increment of the same step; that is the error \RCCE{} removes. \RCCE{} shifts the correlation by
+\ErTwoTwinCESixteen, \ErTwoTwinCEThirtyTwo{} and \ErTwoTwinCESixtyFour, between \ErTwoCERedHYMin{} and
+\ErTwoCERedHYMax\% less than the hybrid scheme. The Jensen-J ablation has small mean shifts (\ErTwoTwinJJSixteen{} at
+16 steps, \ErTwoTwinJJSixtyFour{} at 64) that do not shrink as the grid is refined, as expected of a leverage error that
+decays only like $n^{-2H}$ (Proposition~\ref{prop:jensen_pitfall}).
+
+\paragraph{Real quotes}
+At 16 steps the correlation moves by more than its bid--ask resolution on \ErTwoMatLPSixteen\% of sessions for
+left-point Euler, \ErTwoMatHYSixteen\% for the hybrid scheme and \ErTwoMatCESixteen\% for \RCCE{}; at 32 steps on
+\ErTwoMatLPThirtyTwo\%, \ErTwoMatHYThirtyTwo\% and \ErTwoMatCEThirtyTwo\%. Discounting each fit's own simulation error leaves \ErTwoBeyondMCLP{} of
+\ErTwoMatCountLP{}, \ErTwoBeyondMCHY{} of \ErTwoMatCountHY{} and \ErTwoBeyondMCCE{} of \ErTwoMatCountCE{} sessions at 16 steps material. The market shifts follow the twins
+(Figure~\ref{fig:er2}d), so the absorbed error is again a property of the engine; on the remaining sessions the two
+differ by at most \ErTwoAgreeMax{} on average in any engine and grid. Across engines and grids the market shift reaches
+\ErTwoMaxShift.
+
+\paragraph{The engine's own test hides the error}
+The reference fit prices the \ErTwoHeldout{} withheld quotes with a mean error of \ErTwoRefMAE{} index points. At 16
+steps the engines' own scores are \ErTwoOwnMAELP{} (left-point), \ErTwoOwnMAEHY{} (hybrid) and \ErTwoOwnMAECE{}
+(\RCCE{}); priced by the reference, the same parameters err by \ErTwoRepMAELP, \ErTwoRepMAEHY{} and \ErTwoRepMAECE{}
+(Figure~\ref{fig:er2}c). Own-engine validation thus understates the error of the fitted parameters two- to threefold,
+and on \ErTwoBlindHY\% of sessions the hybrid shift is material although its own held-out score is better than the
+reference score of the same parameters.
+
+\paragraph{Pre-registered outcomes}
+Three of the four hypotheses fixed before the fits are confirmed. Material shifts occur at 16 steps on at least
+10\% of sessions for left-point Euler and the hybrid scheme (\ErTwoMatLPSixteen\% and \ErTwoMatHYSixteen\%); the twin
+shifts of left-point Euler and \RCCE{} are negative at 16 steps and smaller at 64; and on most sessions the shift is
+material while the engine's own held-out score beats the reference score of the same parameters (\ErTwoBlindLP\% for
+left-point Euler, \ErTwoBlindHY\% for the hybrid scheme). The fourth is not confirmed: the \ErTwoExploited{} sessions on
+which market and twin shifts separate do not coincide with the rough Stein--Stein steep-smile sessions
+(\ErTwoOverlap{} of the \ErTwoEROneIn{} in the subsample). Their reference correlations lie between \ErTwoExplRhoLo{}
+and \ErTwoExplRhoHi, against a median of \ErTwoOtherRhoMed{} on the other sessions. In both models the market shifts depart from
+the twins where the model's skew is strained, and the two models are strained on different dates. Unlike rough
+Stein--Stein, the rough Bergomi engines do not systematically undercut the reference loss there: \ErTwoBelowSteep\% of
+engine fits on these sessions reach a lower training loss than the reference, against \ErTwoBelowOther\% elsewhere.

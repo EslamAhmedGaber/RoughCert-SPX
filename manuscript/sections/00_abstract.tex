@@ -1,9 +1,24 @@
 \begin{abstract}
-Pricing S\&P~500 (SPX) options under correlated rough volatility couples two path functionals of the volatility driver, the integrated variance $I_T$ and the leverage integral $J_T=\int_0^T\sqrt{v_s}\dd W_s^{(1)}$, which blocks the deterministic certification available for VIX derivatives. We develop \RoughCertSPX{}, a three-tier framework that tests sampling-free certification instead of assuming it. A two-field It\^o--Mehler ledger and a Put-Lipschitz bound valid for $\rho\in[-1,0]$ separate kernel-approximation error, certified in \ArbBits-bit Arb ball arithmetic before any simulation, from time-discretisation bias and sampling error. A Romano--Touzi homotopy shows that leverage enters the price gap at first order, whereas the uncorrelated gap is of second order. Accordingly, the $25\bps$ certifiability boundary contracts by a factor of $\ETwoCollapseMin$--$\ETwoCollapseMax$ at $\rho=-0.9$: a factor of $\ETwoLeverageMin$--$\ETwoLeverageMax$ comes from leverage and $\ETwoSecondOrderMin$--$\ETwoSecondOrderMax$ from losing a two-moment bound that exists only at $\rho=0$. Calibrated SPX regimes therefore require bias-controlled simulation. We prove that conditional-Jensen smoothing inside $J_T$ attenuates the effective correlation through a quadratic-variation deficit of order $n^{-2H}$, and instead pair exact conditional expectation in the variance channel with an energy-conserving leverage integral inside nested exact-bridge RQMC envelopes. The envelopes contain every tested exact rough Stein--Stein reference price, Arb audits bound the kernel gap of Markovian and hybrid schemes, and six published benchmark families and a joint SPX--VIX audit are scored against the envelopes; strikes failing the contraction gates are flagged as diagnostic.
+Rough volatility models are calibrated by simulation, and the engine's time-stepping error can pass into the
+fitted parameters, where validation with the same engine misses it. We develop \RoughCertSPX{}, which
+certifies S\&P~500 (SPX) option prices under correlated rough volatility where possible, bounds the simulation error elsewhere,
+and measures how discretisation error enters calibrated parameters. A two-field
+error ledger with a Put-Lipschitz bound gives \ArbBits-bit Arb price brackets and certified kernel gaps for Markovian
+and hybrid schemes; smoothing the leverage integral by conditional expectation provably removes a fraction of order
+$n^{-2H}$ of its quadratic variation. Exact-bridge envelopes benchmark six published pricing families and set
+certified VIX-option smiles beside SPX skews. The audit uses \ErOneHist{} sessions of one-month SPX options from 2022
+and an independent 2023 session, with exact rough Stein--Stein fits and verified 256-step rough Bergomi fits as references. At 16 steps, left-point Euler moves the calibrated spot--volatility correlation beyond its
+bid--ask resolution on \ErOneMatLPSixteen\% of rough Stein--Stein sessions, and the hybrid scheme on
+\ErTwoMatHYSixteen\% of rough Bergomi sessions; known-parameter twins show the shift is first order in the
+time step. Validation by the calibrating engine hides the shift, and on steep-smile rough Stein--Stein
+sessions the optimiser exploits it. Exact conditional expectation of the integrated variance removes \ErOneCERedMin--\ErOneCERedMax\%
+and \ErTwoCERedHYMin--\ErTwoCERedHYMax\% of these shifts, and a two-grid refinement rule fixed before the rough Bergomi fits
+detects \ErThreeTPHY{} of \ErThreeMatNHY{} material hybrid-scheme shifts without any reference, with \ErThreeFPHY{}
+false alarms in \ErThreeNonNHY{} fits.
 \end{abstract}
 
 \begin{keyword}
-Rough volatility \sep SPX options \sep Romano--Touzi conditioning \sep Interval arithmetic \sep Randomised quasi-Monte Carlo \sep Discretisation error bounds
+Rough volatility \sep SPX options \sep Calibration \sep Discretisation error \sep Monte Carlo \sep Interval arithmetic
+\sep Fredholm determinant
 \MSC[2020] 91G20 \sep 91G60 \sep 65C05 \sep 60G22 \sep 65G30
-\JEL C63 \sep G13
 \end{keyword}

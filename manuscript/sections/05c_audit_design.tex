@@ -1,0 +1,81 @@
+\section{Auditing calibrated parameters against an exact reference}
+\label{sec:audit_design}
+
+A calibrated parameter is useful when the quotes determine it. Section~\ref{sec:jensen_pitfall} showed that a
+discretisation can change the correlated quadratic variation, and Theorem~\ref{thm:put_lipschitz} bounds how far such
+an error moves a price. A calibration can convert that price error into a parameter error: the optimiser moves the
+correlation until the coarse engine reproduces the quotes. Held-out strikes priced by the same engine do not reveal the
+conversion, because the engine and its fitted parameter are scored together (Section~\ref{sec:er1} measures this). We therefore compare each engine's fitted
+parameters with the parameters the same model gives \emph{without} discretisation error, on the same quotes, and measure
+the difference against the precision with which the bid--ask spreads determine the parameter.
+
+\subsection{Quotes, split and objective}
+\label{sec:audit_data}
+
+The panel consists of \ErOneHist{} consecutive sessions from 1~July to 30~December 2022 in the free end-of-day SPXW
+sample of HistoricalData.net, and one separate session, the Cboe DataShop sample of 25~August 2023 at 15:45~ET, which is
+never pooled with the panel. On each date we take the European PM-settled SPXW expiry closest to 30 calendar days
+within 21--45 days. Listed strikes are ranked before any filtering; even ranks train and odd ranks are withheld. The
+forward and discount factor come from training-only put--call parity on the 15 paired strikes closest to the parity
+pivot. Out-of-the-money quotes with positive two-sided prices and sizes, a spread of at most 25\% of the midpoint and
+$|\log(K/F)|\le 0.07$ are eligible, and eight strikes per split are chosen nearest to fixed log-moneyness locations
+from $-0.06$ to $0.06$. Each engine minimises the mean squared midpoint residual in units of the half-spread (floored at
+0.05 index points). All engines see identical contracts, weights, forwards and starting rules; no engine fit is
+started from a reference solution.
+
+\subsection{Models, engines and grids}
+\label{sec:audit_models}
+
+We calibrate two models with $H=0.10$ fixed. In rough Stein--Stein the volatility is
+$\sigma_t=\sigma_0+\nu\int_0^t K_H(t-s)\dd W_s$ with free $(\sigma_0,\nu,\rho)$; in rough Bergomi with flat forward
+variance $\xi_0$ the free parameters are $(\xi_0,\eta,\rho)$, with $\rho\in[-0.99,0]$ in both. Both models are
+self-similar, so one unit-maturity path bank serves every date after rescaling $(\sigma_0\sqrt{T},\nu T^{H+1/2})$ or
+$(\xi_0T,\eta T^H)$. The engines are the left-point Euler scheme on the exact $(W,Y)$ grid, \RCCE{} and the Jensen-J ablation of
+Proposition~\ref{prop:jensen_pitfall}; for rough Bergomi we add the published hybrid scheme with two exact near-field
+lags \citep{BennedsenLundePakkanen2017,McCrickerdPakkanen2018}. \RCCE{} takes the exact conditional expectation of the
+integrated variance and keeps an energy-conserving left-point $J_T$. All use Romano--Touzi conditioning, scrambled Sobol
+points with antithetic pairs and the same bounded delta control with known mean. Their per-path arithmetic reproduces
+the repository engines to $6\times10^{-16}$ in price, and the hybrid reproduces the published implementation path by
+path. Grids are 16, 32, 64 and 128 steps to expiry for rough Stein--Stein and 16, 32 and 64 for rough Bergomi, which
+covers the time steps commonly used for one-month options.
+
+\subsection{Reference parameters}
+\label{sec:reference}
+
+\paragraph{Rough Stein--Stein: exact prices}
+The characteristic function of $\log S_T$ is a Gaussian identity involving a Carleman--Fredholm determinant
+\citep{AbiJaber2022}. We evaluate it on the Lewis line with an order-$M$ Legendre--Galerkin operator and an exact trace
+correction. The Galerkin error decays slowly, like $M^{-(1-2H)}$: the local rate measured from orders 128, 256 and 512
+has median \RefRateMedian{} across strikes. Consequently refinement differences understate the error; at order 96 the
+error is about $\RefRawNinetySix\times10^{-5}$ per unit forward and even order 512 leaves
+$\RefRawFiveTwelve\times10^{-6}$. Richardson extrapolation of orders 64 and 128 with the known rate agrees with the
+extrapolation of orders 256 and 512 to $\RefRichAgree\times10^{-7}$. On every session, replacing orders (64,128) by
+(96,192) at the exact fit changes prices by at most \ErOneRefDiffPts{} index points and would move $\hat\rho$ by at most
+$\ErOneRefRhoMax\times10^{-5}$. The square root of the Fredholm determinant can jump in the complex plane
+\citep{AbiJaberGuellil2026}; we evaluate it as a sum of principal logarithms of the eigenvalues of $I-2A(u)$, which is
+continuous whenever $I-2\operatorname{Re}A(u)$ is positive definite. That holds at all \ErOneBranchN{} parameter
+vectors priced in this study (smallest eigenvalue \ErOneBranchMin). The exact fit minimises the same objective with
+this pricer.
+
+\paragraph{Rough Bergomi: a verified fine grid}
+Without an exact pricer, the reference is \RCCE{} at 256 steps with 32,768 paths, fitted from the 64-step \RCCE{} and
+16-step left-point solutions, with four additional starts whenever the two disagree. Its residual grid error is measured
+on every session by refitting at 128 steps with independent paths, and on eight pre-registered sessions at 512 steps. All
+four engines discretise the same continuous-time model and converge to it, so taking the most accurate of them as the
+reference affects the comparisons only through this residual.
+
+\subsection{Estimands}
+\label{sec:estimands}
+
+For each session, engine and grid we record the parameter shift $\Delta\theta=\hat\theta_{\text{engine}}-\hat\theta_{\text{ref}}$.
+The yardstick is the bid--ask resolution of the reference fit: the Gauss--Newton standard error of $\hat\rho$ when each
+midpoint is in error by an amount uniform within its spread. A shift is \emph{material} when
+$|\Delta\rho|>1.96\,\mathrm{se}(\hat\rho)$; the median of $1.96\,\mathrm{se}$ is \ErOneBand{} in rough Stein--Stein and
+\ErTwoBand{} in rough Bergomi.
+Each fitted parameter vector is scored on the eight withheld quotes twice, by the fitting engine on fresh paths and by
+the reference pricer, against the exact or reference fit's own held-out error. A \emph{synthetic twin} of every session
+replaces the training midpoints by reference prices at the reference fit (same strikes and weights), so the truth is
+known and the engines fit it with the same paths. Sessions whose reference fit lies on a parameter bound are reported
+separately. Session-level means carry five-session moving-block bootstrap intervals; simulation standard errors come
+from independent replicate banks. The designs, hypotheses and decision rules were fixed and hashed before the
+corresponding comparisons were computed, and failures of pre-registered hypotheses are reported as results.

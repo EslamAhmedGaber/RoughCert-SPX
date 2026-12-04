@@ -1,0 +1,14 @@
+[
+  {
+    "source": "HistoricalData",
+    "archive": "market_inputs\\historicaldata\\options_sample_2022H2.zip",
+    "sha256": "8517b069f4d41e44f950dc79a3cdab694359b0fae91664190011e39dd8e48b76",
+    "files_verified": 127
+  },
+  {
+    "source": "Cboe",
+    "archive": "market_inputs\\cboe_sample\\UnderlyingOptionsEODCalcs_2023-08-25.zip",
+    "sha256": "981be1aafe6970e798d5be42f049e6c5b6e507f01cb1509ab513e9bc2e08da24",
+    "files_verified": 1
+  }
+]

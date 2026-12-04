@@ -1,0 +1,22 @@
+{
+  "band_1p96_median_se_rho": 0.02953461139984362,
+  "exact_fit_mae_interior": 0.164791097622072,
+  "interior_sessions": 111,
+  "heldout_quotes": 888,
+  "exploited_sessions": [
+    13,
+    15,
+    20,
+    28,
+    30,
+    31,
+    32,
+    47,
+    48,
+    49,
+    50,
+    86,
+    125
+  ],
+  "well_identified": 98
+}

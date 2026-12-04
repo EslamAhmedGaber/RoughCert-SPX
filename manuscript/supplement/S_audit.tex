@@ -1,0 +1,131 @@
+\section{Exact-reference audit: supplementary results}
+\label{sec:s_audit}
+
+This section completes Sections~\mref{sec:audit_design}--\mref{sec:diagnostic} of the main text: it documents the
+accuracy of both references, reports the sessions excluded from the main comparisons, and gives the robustness
+analyses.
+
+\subsection{Accuracy of the rough Stein--Stein reference}
+\label{sec:s_ref_rss}
+
+The Legendre--Galerkin discretisation of the Fredholm determinant converges at the rate $M^{-(1-2H)}=M^{-0.8}$; the
+local rate estimated from orders 128, 256 and 512 has median \RefRateMedian{} across the strikes of the stored
+convergence study. Because the rate is slow, differences between successive orders understate the error, and we use
+Richardson extrapolation with the known rate. Extrapolation from orders (64,128) agrees with extrapolation from
+(256,512) to $\RefRichAgree\times10^{-7}$ per unit forward, whereas the raw order-512 price is still
+$\RefRawFiveTwelve\times10^{-6}$ away and the raw order-96 price $\RefRawNinetySix\times10^{-5}$. The archived
+order-192 targets of Experiment~E1 therefore carry an error of up to $\RefArchErr\times10^{-5}$; fitted with the
+extrapolated pricer they encode $\rho=\RefArchRho$ instead of $-0.70$, a difference two orders of magnitude below the
+shifts in Section~\mref{sec:er1}. The square-root branch is continuous along the integration contour at all
+\ErOneBranchN{} parameter vectors priced in the study (smallest eigenvalue of $I-2\operatorname{Re}A(u)$:
+\ErOneBranchMin).
+
+The Monte Carlo engines converge to these prices. On the session of 30~September 2022 at 512 steps and the exact
+fit, the largest price errors over the sixteen quotes are \VFourLPFine{} (left-point) and \VFourCEFine{} (\RCCE{})
+index points, within \VFourZMax{} simulation standard errors, while the Jensen-J ablation still shows a resolved error
+of \VFourJJFine{} points ($|z|=\VFourJJZ$), as its slower weak rate predicts.
+
+\subsection{Strike assignments rescored against exact prices}
+\label{sec:s_splits}
+
+The stored robustness study of the single-parameter cell (true $\rho=-0.70$, $T=0.5$, seven strikes) enumerates all
+35 assignments of four training and three withheld strikes and compares the Jensen-J and energy-conserving engines.
+It scored withheld prices with an order-96 Fourier surface whose error is about $\RefScoreErr\times10^{-5}$. Rescored
+against extrapolated prices, the ranking reversal (Jensen-J better under own-engine scoring, worse under exact
+scoring) holds on \SplitRevSixteen{} assignments at 16 steps and \SplitRevOneTwentyEight{} at 128 steps, and on
+\SplitPairsSixteen{} and \SplitPairsOneTwentyEight{} individual scramble--assignment pairs. The mean exact held-out
+error difference (Jensen-J minus energy-conserving) is $\SplitDiffSixteen\pm\SplitHalfSixteen$ at 16 steps and
+$\SplitDiffOneTwentyEight\pm\SplitHalfOneTwentyEight$ at 128 steps per unit forward.
+
+\subsection{Sessions at the correlation bound}
+\label{sec:s_bound}
+
+On \ErOneBdN{} sessions of the 2022 panel the exact rough Stein--Stein fit lies at $\rho=-0.99$. Most engine fits
+also reach the bound (\ErOneBdHits{} of \ErOneBdN{} left-point fits at 32 steps), so the discretisation error moves
+into the level and vol-of-vol parameters instead (Table~\ref{tab:s_er1_bound}). Held-out validation is even less
+informative here: at 16 steps the left-point fit scores \ErOneBdOwnMAE{} index points under its own engine and
+\ErOneBdRepMAE{} when priced exactly, against \ErOneBdExactMAE{} for the exact fit.
+In rough Bergomi \ErTwoBdN{} reference fits lie on the correlation bound; there the 16-step left-point fit scores
+\ErTwoBdOwnMAELP{} index points under its own engine and \ErTwoBdRepMAELP{} under the reference, against \ErTwoBdRefMAE{}
+for the reference fit.
+
+\begin{table}[t]
+\centering
+\caption{Rough Stein--Stein sessions whose exact fit lies at $\rho=-0.99$ (market quotes): mean parameter shifts,
+sessions with a material shift, engine fits on the bound, and mean held-out error (index points) under the engine's
+own pricing and under exact pricing.}
+\label{tab:s_er1_bound}
+\small\setlength{\tabcolsep}{3.5pt}
+\input{../tables/tab_s_er1_bound}%
+\end{table}
+
+\subsection{The Cboe session}
+\label{sec:s_cboe}
+
+The Cboe DataShop session of 25~August 2023 is never pooled with the panel. Its one-month smile is steep: the exact
+rough Stein--Stein fit lies at $\rho=-0.99$ with a training loss of \ErOneCboeLoss{} squared half-spreads. Every engine
+also reaches the bound, but at 16 steps left-point Euler lowers the loss to \ErOneCboeLPLoss{} by raising $\sigma_0$
+from \ErOneCboeSigma{} to \ErOneCboeLPSigma{} and lowering $\nu$ from \ErOneCboeNu{} to \ErOneCboeLPNu. Its own-engine
+held-out error is \ErOneCboeOwnMAE{} index points against \ErOneCboeExactMAE{} for the exact fit, while its parameters
+priced exactly give \ErOneCboeRepMAE. Table~\ref{tab:s_cboe} reports both models; the rough Bergomi reference fit has
+$\hat\rho=\ErTwoCboeRho$ and loss \ErTwoCboeLoss. The independent session thus shows the same mechanism as the
+steep-smile sessions of 2022.
+
+\begin{table}[t]
+\centering
+\caption{The Cboe session of 25~August 2023: reference and engine fits in both models, training loss (mean squared
+residual in half-spreads) and mean held-out error (index points) under the engine's own pricing and under the
+reference pricer.}
+\label{tab:s_cboe}
+\small\setlength{\tabcolsep}{3.5pt}
+\input{../tables/tab_s_cboe}%
+\end{table}
+
+\subsection{Extrapolation in the grid}
+\label{sec:s_extrapolation}
+
+Richardson extrapolation of the 16- and 32-step correlations, $2\hat\rho_{32}-\hat\rho_{16}$, removes the first-order
+bias on the rough Stein--Stein twins (mean error \ErOneRELPBias{} for left-point and \ErOneRECEBias{} for \RCCE{}), but
+it also amplifies simulation noise: over eight independent single-bank refits per session the median standard
+deviation is \ErOneRepSDRECE{} for the extrapolated \RCCE{} correlation against \ErOneRepSDRawCE{} for the raw 32-step
+one, a factor of \ErOneRepSDRatioCE{} (left-point: \ErOneRepSDRatioLP), close to $\sqrt5$ for independent grids. The
+pre-registered criterion that the extrapolation should beat the raw 128-step fit, which uses $8/3$ times as many time
+steps per path as the pair $(16,32)$, is consequently not met: on the twins the extrapolated estimator has fewer
+material errors (\ErOneRELPMat{} against \ErOneRawLPMat{} for left-point and \ErOneRECEMat{} against \ErOneRawCEMat{}
+for \RCCE{}) but a larger mean absolute error (\ErOneRELPMAE{} and \ErOneRECEMAE{} against \ErOneRawLPMAE{} and
+\ErOneRawCEMAE).
+On the rough Bergomi market quotes the mean absolute errors relative to the reference are \ErTwoRELPMAE{}
+(left-point), \ErTwoRECEMAE{} (\RCCE{}) and \ErTwoREHYMAE{} (hybrid) for the extrapolation, against \ErTwoRawSixtyFourLPMAE,
+\ErTwoRawSixtyFourCEMAE{} and \ErTwoRawSixtyFourHYMAE{} for the raw 64-step fit: extrapolation helps left-point Euler but not
+the other two engines. Extrapolation is useful as a diagnostic of the grid error, which is how Section~\mref{sec:diagnostic}
+uses it, more than as an estimator.
+
+\subsection{Accuracy of the rough Bergomi reference}
+\label{sec:s_ref_rb}
+
+On every rough Bergomi session the 256-step reference was refitted at 128 steps with independent paths. The
+pre-registered statistic, the median absolute difference of $\hat\rho$, is \ErTwoRefMed{}, which is \ErTwoRefShare\% of
+the median bid--ask resolution \ErTwoBand; two independent fits with identical bias would differ by about
+\ErTwoRefNoise{} in median from simulation noise alone. On the \ErTwoRefUsed{} sessions whose 128-step refit lies inside
+the parameter box (on \ErTwoRefBoundExcl{} it reaches the correlation bound), the difference has a consistent sign
+(mean \ErTwoRefMeanDiff, $t=\ErTwoRefT$, positive on \ErTwoRefPos{} sessions), so the reference retains a first-order
+grid bias of roughly that size, in the direction of the engine shifts. On \ErTwoFiveTwelveN{} pre-registered sessions a
+512-step refit moves $\hat\rho$ by at most \ErTwoFiveTwelveMax{} (median \ErTwoFiveTwelveMed, at most
+\ErTwoFiveTwelveRatio{} bid--ask standard errors); the largest move is on a session at the correlation bound, and on the
+sessions inside the box it is at most \ErTwoFiveTwelveMaxInt. On the same \ErTwoRefUsed{} sessions, re-referencing every market
+shift to the first-order extrapolation $2\hat\rho_{256}-\hat\rho_{128}$ changes the material share at 16 steps from
+\ErTwoMatOKLPSixteen\% to \ErTwoMatRRLPSixteen\% for left-point Euler, from \ErTwoMatOKHYSixteen\% to
+\ErTwoMatRRHYSixteen\% for the hybrid scheme and from \ErTwoMatOKCESixteen\% to \ErTwoMatRRCESixteen\% for \RCCE{}; at
+32 steps the \RCCE{} share moves from \ErTwoMatOKCEThirtyTwo\% to \ErTwoMatRRCEThirtyTwo\% and at 64 steps from
+\ErTwoMatOKCESixtyFour\% to \ErTwoMatRRCESixtyFour\%. This re-referencing is a post hoc robustness check; the
+pre-registered comparisons use the 256-step reference throughout.
+
+\subsection{Reproducing the audit}
+\label{sec:s_audit_repro}
+
+The protocols of the three studies were written and hashed before the comparisons they govern were computed; the
+hashes, all scripts, per-session outputs and the generator of every number in Sections~\mref{sec:audit_design}--%
+\mref{sec:diagnostic} are part of the study archive (Table~\ref{tab:s_manifest}). All fits use the seeds stated in
+the protocols, so every table can be regenerated bit for bit on the same platform. One typing slip in the sensitivity-rate line
+of the extrapolation addendum was removed in the same step as the addendum was hashed, before any result was seen;
+the archive records both versions and shows that the decision rule is unchanged.

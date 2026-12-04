@@ -1,0 +1,31 @@
+{
+  "market/leftpoint": {
+    "RE16_32_material": 17,
+    "raw128_material": 18,
+    "RE16_32_mae": 0.018848004341391153,
+    "raw128_mae": 0.016525959842073213,
+    "success": false
+  },
+  "market/ce_i_only": {
+    "RE16_32_material": 17,
+    "raw128_material": 18,
+    "RE16_32_mae": 0.021773678266914287,
+    "raw128_mae": 0.015159377644945253,
+    "success": false
+  },
+  "twin/leftpoint": {
+    "RE16_32_material": 9,
+    "raw128_material": 14,
+    "RE16_32_mae": 0.00953935381748554,
+    "raw128_mae": 0.009243881790493009,
+    "success": false
+  },
+  "twin/ce_i_only": {
+    "RE16_32_material": 10,
+    "raw128_material": 14,
+    "RE16_32_mae": 0.008801495893060987,
+    "raw128_mae": 0.007358814186531205,
+    "success": false
+  },
+  "overall_success": false
+}

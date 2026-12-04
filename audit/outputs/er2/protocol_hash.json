@@ -1,0 +1,10 @@
+{
+  "PROTOCOL_ER2.md": {
+    "sha256": "3c536ae7198d51c42ecc18d7af1fb0b9d940fd1524f853cc68dd3836d8bfd996"
+  },
+  "PROTOCOL_ER3_DIAGNOSTIC.md": {
+    "sha256": "ad8fe10b889d4252190b535bae8b3130a2114a6ff6453ddc5c023bdab67edad7"
+  },
+  "frozen_utc": "2026-12-04T05:17:03+00:00",
+  "er2_outputs_seen": false
+}

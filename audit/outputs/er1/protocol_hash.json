@@ -1,0 +1,11 @@
+{
+  "protocol": "PROTOCOL_ER1.md",
+  "sha256": "4811b72ba04c1dd05c83fd2db490114dfba5b11323dab70fd026c5cb40c28744",
+  "frozen_utc": "2026-12-03T21:50:53Z",
+  "addendum_X": {
+    "file": "PROTOCOL_ER1_ADDENDUM_X.md",
+    "sha256": "4b7736c938244207389f0979e23646bdcb0ebf4b46cb6983fdc61ae738a326a5",
+    "frozen_utc": "2026-12-03T22:03:25+00:00",
+    "aggregate_results_seen": false
+  }
+}

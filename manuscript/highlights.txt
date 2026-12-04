@@ -1,5 +1,5 @@
-Two-field Ito-Mehler ledger separates kernel, time-step and sampling error
-At rho=-0.9 the certifiable 25 bps boundary contracts by a factor of 43-68
-Conditional-Jensen smoothing inside the leverage integral attenuates correlation
-Nested exact-bridge RQMC envelopes contain every tested exact reference price
-176-bit Arb audits bound the kernel gap of Markovian and hybrid SPX schemes
+Exact and fine-grid references expose discretisation error in calibrated parameters
+Coarse time grids shift fitted SPX correlations beyond their bid-ask resolution
+Validation with the calibrating engine hides the parameter error
+A two-grid rule flags most material correlation shifts without a reference
+176-bit Arb bounds certify kernel gaps before any simulation

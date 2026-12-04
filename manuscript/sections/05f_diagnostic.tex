@@ -1,0 +1,70 @@
+\section{A refinement diagnostic that needs no reference}
+\label{sec:diagnostic}
+
+Outside the few models with a characteristic function, such as rough Stein--Stein and rough Heston, no exact
+reference exists, and a fine-grid reference costs more than the
+calibration it checks. The first-order behaviour of the shifts suggests a check that uses the engine alone. If
+$\hat\rho_n-\rho\approx c/n$, then $\hat\rho_n-\hat\rho_{2n}\approx c/(2n)$, so $2|\hat\rho_n-\hat\rho_{2n}|$
+estimates the shift at $n$ steps. We flag a calibration when
+\begin{equation}
+  2\,|\hat\rho_n-\hat\rho_{2n}| > 1.96\,\mathrm{se}_{\mathrm{own}}(\hat\rho_{2n}),
+  \label{eq:refinement_rule}
+\end{equation}
+where $\mathrm{se}_{\mathrm{own}}$ is the bid--ask standard error of Section~\ref{sec:estimands} computed by the engine
+at its own $2n$-step fit, with independent paths at the two grids. The rule needs two calibrations and nothing else. As an example, take the hybrid-scheme fit of \ErThreeExDate{}, the median, by ratio of statistic to threshold, of the
+\ErThreeTPHY{} material shifts that the rule detects in the rough Bergomi test below. The scheme fits
+$\hat\rho_{16}=\ErThreeExRhoSixteen$ and $\hat\rho_{32}=\ErThreeExRhoThirtyTwo$ with
+$\mathrm{se}_{\mathrm{own}}(\hat\rho_{32})=\ErThreeExSeOwn$, so
+$2|\hat\rho_{16}-\hat\rho_{32}|=\ErThreeExStat>1.96\times\ErThreeExSeOwn=\ErThreeExThr$ and the fit is flagged. The
+reference fit $\hat\rho_{\mathrm{ref}}=\ErThreeExRhoRef$, with bid--ask standard error \ErThreeExSeRef, confirms a
+material shift: $|\hat\rho_{16}-\hat\rho_{\mathrm{ref}}|=\ErThreeExShift>1.96\times\ErThreeExSeRef=\ErThreeExMatThr$.
+
+\paragraph{Design on rough Stein--Stein}
+The rough Stein--Stein study pre-registered the unscaled version, $|\hat\rho_n-\hat\rho_{2n}|>1.96\,\mathrm{se}$; its
+sensitivity at 16 steps was only \ErOneTrigSensLP{} (left-point) and \ErOneTrigSensCE{} (\RCCE{}). The factor two of the
+first-order argument, examined after that result, raises the sensitivities to \ErOneTrigScaledSensLP{} and
+\ErOneTrigScaledSensCE{}, with specificities \ErOneTrigScaledSpecLP{} and \ErOneTrigScaledSpecCE{} on the same data. Because these are design data, we fixed rule~\eqref{eq:refinement_rule}
+with the engine's own standard error, and its success criterion (sensitivity and specificity of at least 0.8 at 16
+steps for left-point Euler, \RCCE{} and the hybrid scheme), before any rough Bergomi fit was computed. The rough Bergomi
+panel, and the hybrid scheme, which played no part in the design, are therefore an out-of-sample test.
+
+\begin{table}[t]
+\centering
+\caption{Rule~\eqref{eq:refinement_rule}: detected material shifts (sensitivity) and correctly unflagged fits
+(specificity), as session counts. rSS: rough Stein--Stein design data with the reference standard error; rB:
+pre-registered rough Bergomi test with the engine's own standard error.}
+\label{tab:er3_diag}
+\small\setlength{\tabcolsep}{3.4pt}
+\resizebox{\linewidth}{!}{\input{tables/tab_er3_diag}}%
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_er3_diagnostic.pdf}
+\caption{Refinement statistic against the true 16-step shift, both in bid--ask standard errors, per interior
+session and engine; dotted lines at 1.96. (a)~Rough Stein--Stein design data, reference standard error. (b)~Rough
+Bergomi test, engine's own standard error. Values below 0.05 sit at the axis edge.}
+\label{fig:er3}
+\end{figure}
+
+\paragraph{Out-of-sample test on rough Bergomi}
+The refinement statistic tracks the true shift in rough Bergomi as closely as in rough Stein--Stein
+(Figure~\ref{fig:er3}), and the engine's own standard error is a faithful stand-in for the reference one: their ratio has
+median \ErThreeSeRatioMed{} and 90\% range \ErThreeSeRatioLo--\ErThreeSeRatioHi. For left-point Euler the rule meets the
+pre-registered criterion with room to spare, detecting \ErThreeTPLP{} of \ErThreeMatNLP{} material shifts with
+\ErThreeFPLP{} false alarm in \ErThreeNonNLP{} fits (Table~\ref{tab:er3_diag}). The criterion as a whole is not met. For
+\RCCE{} the sensitivity is \ErThreeSensCE{} (\ErThreeTPCE{} of \ErThreeMatNCE{}): on the missed sessions the 16- and
+32-step fits agree with each other but both lie far from the reference, so the refinement difference understates the
+shift. For the hybrid scheme the sensitivity is \ErThreeSensHY{} but the specificity is \ErThreeSpecHY{}, with
+\ErThreeFPHY{} false alarms in \ErThreeNonNHY{} non-material fits; \ErThreeFPHYSteep{} of them fall on the steep-smile
+sessions of Section~\ref{sec:er2}, where market and twin shifts separate and the two grids move for reasons other than
+the first-order error. The variant with the rate $a=0.8$, fixed in the same protocol, raises the \RCCE{} sensitivity to
+\ErThreeAltSensCE{} but lowers the hybrid specificity to \ErThreeAltSpecHY. At 32 against 64 steps, the pre-registered
+secondary grid, all three engines meet the criterion, with sensitivity and specificity of at least \ErThreeSecMin.
+
+\paragraph{Extrapolation is a diagnostic, not an estimator}
+The same two calibrations give the extrapolated correlation $2\hat\rho_{2n}-\hat\rho_n$. It removes most of the
+first-order bias but amplifies the simulation noise by about $\sqrt5$, and on the rough Stein--Stein twins it did not
+beat a single calibration at 128 steps as the pre-registered addendum required (Supplementary
+Section~\sref{sec:s_extrapolation}). In practice the rule is a screen: a flagged calibration should be repeated on a finer grid or with \RCCE{}, and the
+screen is most reliable for left-point Euler and when it compares 32 with 64 steps.

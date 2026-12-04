@@ -1,0 +1,83 @@
+\section{Rough Stein--Stein: discretisation error measured on real quotes}
+\label{sec:er1}
+
+Of the \ErOneHist{} sessions, \ErOneInterior{} have an exact fit inside the parameter box; they contain \ErOneHeldout{}
+withheld quotes. On the remaining \ErOneBound{}, nearly all in July--August 2022, the exact fit sits at $\rho=-0.99$
+because the one-month smile is steeper than the model can produce at $H=0.10$; these sessions and the Cboe session are
+reported separately in Supplementary Sections~\sref{sec:s_bound} and~\sref{sec:s_cboe}. Table~\ref{tab:er1_shifts} and Figure~\ref{fig:er1} summarise the
+interior sessions.
+
+\begin{table}[t]
+\centering
+\caption{Mean shift $\hat\rho_{\text{engine}}-\hat\rho_{\text{exact}}$ in rough Stein--Stein over
+\ErOneInterior{} interior sessions. Twin: exact prices as targets; Market: observed quotes; \%: sessions whose market
+shift exceeds 1.96 bid--ask standard errors.}
+\label{tab:er1_shifts}
+\small\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{\input{tables/tab_er1_shifts}}%
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_er1_audit.pdf}
+\caption{Rough Stein--Stein audit on \ErOneInterior{} SPXW sessions. (a)~Twin shifts with 95\% block-bootstrap
+intervals; band, $\pm1.96$ median bid--ask standard errors. (b)~Sessions with material market shifts. (c)~Held-out
+error: own-engine score (open) and exact repricing (filled); dotted, exact fit. (d)~\RCCE{} 16-step loss against the
+exact optimum; filled, steep-smile sessions.}
+\label{fig:er1}
+\end{figure}
+
+\paragraph{Known truth}
+On the twins, left-point Euler shifts the correlation by \ErOneTwinLPSixteen{} at 16 steps, \ErOneTwinLPThirtyTwo{}
+at 32, \ErOneTwinLPSixtyFour{} at 64 and \ErOneTwinLPOneTwentyEight{} at 128. The shift halves with each doubling,
+as a first-order weak error would predict. \RCCE{} shifts it by \ErOneTwinCESixteen{} at 16 steps and
+\ErOneTwinCEOneTwentyEight{} at 128, removing \ErOneCERedMin--\ErOneCERedMax\% of the left-point error across the
+grids. Its exact
+conditional expectation restores the dependence of the variance on the Brownian increment of the same step, which the
+left-point variance omits; the fit no longer needs as strong a correlation to reproduce the skew. The Jensen-J ablation
+has a mean shift close to zero (\ErOneTwinJJSixteen{} at 16 steps), yet its session-level shifts are material with both
+signs, consistent with a leverage deficit and a remaining grid error that cancel only on average.
+
+\paragraph{Real quotes}
+The market shifts match the twins wherever the model fits the smile well, as shown below. At 16 steps
+the correlation moves by more than the bid--ask resolution on \ErOneMatLPSixteen\% of sessions for left-point Euler and
+\ErOneMatCESixteen\% for \RCCE{}; at 32 steps on \ErOneMatLPThirtyTwo\% and \ErOneMatCEThirtyTwo\%. Discounting each fit's own simulation error (1.96 replicate standard
+errors) leaves \ErOneBeyondMCLP{} of the \ErOneMatCountLP{} left-point and \ErOneBeyondMCCE{} of the \ErOneMatCountCE{} \RCCE{}
+sessions at 16 steps material. A practitioner
+calibrating at these grids would therefore report a correlation that the quotes do not support on
+\ErOneMatCEThirtyTwo--\ErOneMatLPSixteen\% of the sessions, depending on engine and grid.
+
+\paragraph{The engine's own test rewards the error}
+The exact fit prices the \ErOneHeldout{} withheld quotes with a mean error of \ErOneExactMAE{} index points and places
+\ErOneExactIn{} inside the bid--ask spread. At 16 steps each engine scoring its own parameters looks \emph{better}:
+\ErOneOwnMAELP{} (left-point), \ErOneOwnMAECE{} (\RCCE{}) and \ErOneOwnMAEJJ{} (Jensen-J), with
+\ErOneOwnInLP{}--\ErOneOwnInCE{} quotes inside. Priced exactly, the same parameters give \ErOneRepMAELP{},
+\ErOneRepMAECE{} and \ErOneRepMAEJJ{} points with \ErOneRepInLP{}, \ErOneRepInCE{} and \ErOneRepInJJ{} inside
+(Figure~\ref{fig:er1}c). At 128 steps the own scores are \ErOneOwnMAELPFine, \ErOneOwnMAECEFine{} and \ErOneOwnMAEJJFine,
+so held-out validation with the calibrating engine selects the coarsest grid. Repricing
+frozen parameters with an independent evaluator reverses the ranking. The same reversal appeared for a single known
+correlation in the Experiment~E1 cell ($\rho=-0.70$, with $\sigma_0$ and $\nu$ fixed at their true values), where
+Jensen-J fitted \ErOneRhoOnlyJJ{} and the energy-conserving scheme \ErOneRhoOnlyEC{} at 16 steps. That rank reversal holds on \SplitRevSixteen{} strike assignments at 16 steps and \SplitRevOneTwentyEight{} at 128
+when rescored against exact prices.
+
+\paragraph{Steep smiles: the calibration exploits the error}
+We call a session \emph{steep-smile} when its market and twin shifts differ by more than 0.03 for some engine
+and grid.
+On \ErOneWell{} sessions the market and twin shifts agree to within \ErOneAgreeMean{} on average (standard deviation at
+most \ErOneAgreeSD) for every engine and grid, so the absorbed error is a property of the engine. On the other
+\ErOneExploited{} sessions, \ErOneExploitedSummer{} of them in July--September 2022, the engines generally fit the market better than the
+exact model can. On \ErOneExDate{} \RCCE{} at 16 steps reaches a training loss of \ErOneExOwnLoss{} squared half-spreads,
+whereas the exact model's best is \ErOneExExactLoss; at 128 steps it still halves that loss (\ErOneExFineLoss) by
+moving $\hat\rho$ from \ErOneExRho{} to the bound \ErOneExRhoFine. Across all interior sessions the 16-step \RCCE{}
+training loss lies below the exact optimum on \ErOneLossShare\% of sessions (Figure~\ref{fig:er1}d). When the model is
+misspecified, the discretisation error acts as extra flexibility and the optimiser uses it; shifts reach
+\ErOneMaxShift{} in $\rho$ across engines and grids.
+
+\paragraph{Pre-registered outcomes}
+Two hypotheses fixed before the comparison are confirmed: material shifts occur on at least 10\% of sessions at
+practical grids, and own-engine validation misses them on most sessions. Two are not. The Jensen-J correlation is not
+biased downwards once $\sigma_0$ and $\nu$ are free, although it is in the single-parameter cell above; and market and
+twin shifts differ by more than 0.005 on average because of the \ErOneExploited{} steep-smile sessions. The fits are
+reproducible: an independent rerun with fresh seeds and a Nelder--Mead optimiser reproduces the mean shifts. The
+engines also converge to the Fourier prices as the grid is refined: at 512 steps the largest left-point and \RCCE{}
+errors are \VFourLPFine{} and \VFourCEFine{} index points, within \VFourZMax{} simulation standard errors.

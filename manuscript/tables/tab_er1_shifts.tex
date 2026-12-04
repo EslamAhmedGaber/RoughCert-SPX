@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{16 steps} & \multicolumn{3}{c}{32 steps} & \multicolumn{3}{c}{64 steps} & \multicolumn{3}{c}{128 steps} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Engine & Twin & Market & \% & Twin & Market & \% & Twin & Market & \% & Twin & Market & \% \\
+\midrule
+Left-point Euler & $-$0.0415 & $-$0.0465 & 60 & $-$0.0200 & $-$0.0304 & 45 & $-$0.0091 & $-$0.0227 & 28 & $-$0.0044 & $-$0.0157 & 16 \\
+\RCCE{} & $-$0.0243 & $-$0.0325 & 42 & $-$0.0121 & $-$0.0254 & 31 & $-$0.0056 & $-$0.0197 & 21 & $-$0.0028 & $-$0.0142 & 16 \\
+Jensen-J ablation & 0.0010 & $-$0.0133 & 37 & 0.0020 & $-$0.0097 & 31 & 0.0018 & $-$0.0098 & 23 & 0.0013 & $-$0.0103 & 16 \\
+\bottomrule
+\end{tabular}

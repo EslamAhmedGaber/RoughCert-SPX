@@ -1,0 +1,116 @@
+{
+  "checks": {
+    "sessions": 65,
+    "historical": 64,
+    "interior": 57,
+    "bound_stratum": 7,
+    "fit_rows": 1560,
+    "generic_starts_used": 1,
+    "reference_median_abs_rho256_minus_rho128": 0.00373633692190789,
+    "reference_max_abs_rho256_minus_rho128": 0.08842937735959278,
+    "median_1p96_se_ref": 0.040408545921332036,
+    "reference_adequate": true
+  },
+  "hypotheses": {
+    "R1_material_share_n16": {
+      "leftpoint": 0.7017543859649122,
+      "ce_i_only": 0.3333333333333333,
+      "ce_adapted": 0.15789473684210525,
+      "hybrid": 0.6666666666666666
+    },
+    "R2_twin_mean_d_rho": {
+      "leftpoint": [
+        -0.07082614266220799,
+        -0.036096226069536615,
+        -0.01585857169770329
+      ],
+      "ce_i_only": [
+        -0.02878528652473566,
+        -0.014845923521819116,
+        -0.005286101226291169
+      ],
+      "ce_adapted": [
+        0.003952819483676497,
+        0.009233115608465365,
+        0.01101067005887602
+      ],
+      "hybrid": [
+        -0.0663347488661653,
+        -0.03387251033862902,
+        -0.020057015377068214
+      ]
+    },
+    "R3_share_own_below_and_material_n16": {
+      "leftpoint": 0.7017543859649122,
+      "ce_i_only": 0.3333333333333333,
+      "ce_adapted": 0.15789473684210525,
+      "hybrid": 0.6491228070175439
+    },
+    "R4": {
+      "exploited_er2": [
+        1,
+        53,
+        55,
+        69,
+        85,
+        87,
+        99,
+        113,
+        127
+      ],
+      "er1_in_subsample": 5,
+      "overlap": 0,
+      "interior": 57,
+      "hypergeom_p": 1.0,
+      "rest_max_abs_mean_diff": 0.0005570279054496462
+    },
+    "R1_pass": true,
+    "R2_pass": true,
+    "R3_pass": true,
+    "R4_pass": false
+  },
+  "er3": {
+    "primary": {
+      "leftpoint": {
+        "sensitivity": 0.95,
+        "specificity": 0.9411764705882353,
+        "tp": 38,
+        "fn": 2,
+        "fp": 1,
+        "tn": 16
+      },
+      "ce_i_only": {
+        "sensitivity": 0.7894736842105263,
+        "specificity": 0.9736842105263158,
+        "tp": 15,
+        "fn": 4,
+        "fp": 1,
+        "tn": 37
+      },
+      "ce_adapted": {
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "tp": 9,
+        "fn": 0,
+        "fp": 0,
+        "tn": 48
+      },
+      "hybrid": {
+        "sensitivity": 0.9210526315789473,
+        "specificity": 0.6842105263157895,
+        "tp": 35,
+        "fn": 3,
+        "fp": 6,
+        "tn": 13
+      }
+    },
+    "success": false,
+    "se_own_over_se_ref_n32_quantiles": [
+      0.7701113743700961,
+      0.89594222637689,
+      0.9766385211657302,
+      1.0191841146511331,
+      1.2313983126791175
+    ]
+  }
+}

@@ -15,7 +15,7 @@ Outputs
   manuscript/tables/spx_numbers.tex           \\newcommand macros (main text and supplement)
   manuscript/tables/spx_numbers_rules.json    raw value, rule, digits, printed string and source per macro
   manuscript/tables/tab_*.tex                 main-text booktabs tables (6)
-  manuscript/supplement/tables/tab_s*.tex     supplementary tables (5)
+  manuscript/supplement/tables/tab_s*.tex     supplementary tables (6)
 
 The script fails loudly (non-zero exit) on any missing archive, non-finite value, duplicate macro,
 or inconsistent provenance record.
@@ -487,6 +487,12 @@ def main() -> None:
         "$[\\EFourBRefATMLo,\\EFourBRefATMHi]\\%$, skew $[\\EFourBRefSkewLo,\\EFourBRefSkewHi]$. Regime~C ($H=0.10$, $T=0.50$, $\\eta=1.9$, "
         "$\\rho=-0.85$, $\\xi_0(t)=0.234^2(1+t)^2$): ATM IV $[\\EFourCRefATMLo,\\EFourCRefATMHi]\\%$, skew $[\\EFourCRefSkewLo,\\EFourCRefSkewHi]$. "
         "Error intervals as in Table~\\ref{tab:e4_regimeA}."), encoding="utf-8")
+    _bc = (OUT / "tab_e4_regimesBC.tex").read_text(encoding="utf-8")
+    assert _bc.count("Table~\\ref{tab:e4_regimeA}") == 1 and _bc.count("\\begin{table}[t]") == 1
+    (SOUT / "tab_s_e4_regimesBC.tex").write_text(
+        "% Copy of ../tables/tab_e4_regimesBC.tex for the supplement; only \\ref -> \\mref and [t] -> [!htb] changed.\n"
+        + _bc.replace("Table~\\ref{tab:e4_regimeA}", "Table~\\mref{tab:e4_regimeA}")
+        .replace("\\begin{table}[t]", "\\begin{table}[!htb]"), encoding="utf-8")
 
     # ------------------------------------------------------------------ E5
     e5H = {f"{r['H']:.2f}": r for r in e5["results_by_H"]}
@@ -541,7 +547,7 @@ def main() -> None:
     if re.search(r"[A-Za-z]:\\\\|[A-Za-z]:\\|/Users/|/home/", origin):
         fatal("e6_joint_spx_vix.json paper1_origin still contains a local path; run scripts/sanitize_e6_origin.py")
 
-    lab6 = {"Pure_E14_3M": r"Pure E14 ($\eta=1.9$)", "Pure_BDG6": r"Pure BDG6 ($a=1.0$)", "Mixed_Scen1": r"Mixed Scen.~1"}
+    lab6 = {"Pure_E14_3M": r"Pure ($\eta=1.9$)", "Pure_BDG6": r"Pure BDG6 ($a=1.0$)", "Mixed_Scen1": r"Mixed Scen.~1"}
     rows = []
     for idx, r in enumerate(e6["joint_rows"]):
         if idx in (3, 6):
@@ -788,7 +794,7 @@ def main() -> None:
     lines += [f"\\newcommand{{\\{k}}}{{{REG[k]['printed']}}}" for k in sorted(REG)]
     (OUT / "spx_numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (OUT / "spx_numbers_rules.json").write_text(json.dumps(REG, indent=1, sort_keys=True), encoding="utf-8")
-    print(f"Generated {len(REG)} macros, 6 main tables and 5 supplementary tables.")
+    print(f"Generated {len(REG)} macros, 6 main tables and 6 supplementary tables.")
 
 
 if __name__ == "__main__":

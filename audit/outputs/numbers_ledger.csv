@@ -1,0 +1,367 @@
+macro,value,source
+ErOneHist,127,outputs/er1/shard*/exact.csv
+ErOneInterior,111,exact.csv: interior
+ErOneBound,16,exact.csv: bound stratum
+ErOneHeldout,888,8 held-out quotes per interior session
+ErOneBand,0.0295,"1.96 x median se_spread(rho), exact.csv"
+ErOneTwinLPSixteen,$-$0.0415,outputs/er1/summary.csv
+ErOneMktLPSixteen,$-$0.0465,outputs/er1/summary.csv
+ErOneMatLPSixteen,60.4,outputs/er1/summary.csv
+ErOneTwinLPThirtyTwo,$-$0.0200,outputs/er1/summary.csv
+ErOneMktLPThirtyTwo,$-$0.0304,outputs/er1/summary.csv
+ErOneMatLPThirtyTwo,45.0,outputs/er1/summary.csv
+ErOneTwinLPSixtyFour,$-$0.0091,outputs/er1/summary.csv
+ErOneMktLPSixtyFour,$-$0.0227,outputs/er1/summary.csv
+ErOneMatLPSixtyFour,27.9,outputs/er1/summary.csv
+ErOneTwinLPOneTwentyEight,$-$0.0044,outputs/er1/summary.csv
+ErOneMktLPOneTwentyEight,$-$0.0157,outputs/er1/summary.csv
+ErOneMatLPOneTwentyEight,16.2,outputs/er1/summary.csv
+ErOneTwinCESixteen,$-$0.0243,outputs/er1/summary.csv
+ErOneMktCESixteen,$-$0.0325,outputs/er1/summary.csv
+ErOneMatCESixteen,42.3,outputs/er1/summary.csv
+ErOneTwinCEThirtyTwo,$-$0.0121,outputs/er1/summary.csv
+ErOneMktCEThirtyTwo,$-$0.0254,outputs/er1/summary.csv
+ErOneMatCEThirtyTwo,30.6,outputs/er1/summary.csv
+ErOneTwinCESixtyFour,$-$0.0056,outputs/er1/summary.csv
+ErOneMktCESixtyFour,$-$0.0197,outputs/er1/summary.csv
+ErOneMatCESixtyFour,20.7,outputs/er1/summary.csv
+ErOneTwinCEOneTwentyEight,$-$0.0028,outputs/er1/summary.csv
+ErOneMktCEOneTwentyEight,$-$0.0142,outputs/er1/summary.csv
+ErOneMatCEOneTwentyEight,16.2,outputs/er1/summary.csv
+ErOneTwinJJSixteen,$+$0.0010,outputs/er1/summary.csv
+ErOneMktJJSixteen,$-$0.0133,outputs/er1/summary.csv
+ErOneMatJJSixteen,36.9,outputs/er1/summary.csv
+ErOneTwinJJThirtyTwo,$+$0.0020,outputs/er1/summary.csv
+ErOneMktJJThirtyTwo,$-$0.0097,outputs/er1/summary.csv
+ErOneMatJJThirtyTwo,30.6,outputs/er1/summary.csv
+ErOneTwinJJSixtyFour,$+$0.0018,outputs/er1/summary.csv
+ErOneMktJJSixtyFour,$-$0.0098,outputs/er1/summary.csv
+ErOneMatJJSixtyFour,23.4,outputs/er1/summary.csv
+ErOneTwinJJOneTwentyEight,$+$0.0013,outputs/er1/summary.csv
+ErOneMktJJOneTwentyEight,$-$0.0103,outputs/er1/summary.csv
+ErOneMatJJOneTwentyEight,16.2,outputs/er1/summary.csv
+ErOneOwnMAELP,0.140,outputs/er1/summary.csv
+ErOneRepMAELP,0.708,outputs/er1/summary.csv
+ErOneOwnInLP,742,outputs/er1/summary.csv
+ErOneRepInLP,214,outputs/er1/summary.csv
+ErOneOwnMAELPFine,0.180,outputs/er1/summary.csv
+ErOneRepMAELPFine,0.200,outputs/er1/summary.csv
+ErOneOwnMAECE,0.146,outputs/er1/summary.csv
+ErOneRepMAECE,0.494,outputs/er1/summary.csv
+ErOneOwnInCE,745,outputs/er1/summary.csv
+ErOneRepInCE,396,outputs/er1/summary.csv
+ErOneOwnMAECEFine,0.181,outputs/er1/summary.csv
+ErOneRepMAECEFine,0.187,outputs/er1/summary.csv
+ErOneOwnMAEJJ,0.141,outputs/er1/summary.csv
+ErOneRepMAEJJ,0.410,outputs/er1/summary.csv
+ErOneOwnInJJ,743,outputs/er1/summary.csv
+ErOneRepInJJ,408,outputs/er1/summary.csv
+ErOneOwnMAEJJFine,0.157,outputs/er1/summary.csv
+ErOneRepMAEJJFine,0.186,outputs/er1/summary.csv
+ErOneExactMAE,0.165,"exact.csv heldout_mae, interior"
+ErOneExactIn,703,"exact.csv heldout_inside, interior"
+ErOneExploited,13,fits.csv: |market-twin|>0.03 in any cell
+ErOneWell,98,interior minus exploited
+ErOneAgreeMean,0.0007,"max |mean market-twin|, well-identified"
+ErOneAgreeSD,0.004,"max sd market-twin, well-identified"
+ErOneMaxShift,0.33,max |d_rho| market interior
+ErOneLossShare,79.3,share CE n16 own loss < exact min
+ErOneExploitedSummer,11,exploited sessions dated July-September 2022
+ErOneCERedMin,36,"twin: % of left-point shift removed by CE, min over grids"
+ErOneCERedMax,41,"twin: % of left-point shift removed by CE, max over grids"
+ErOneRhoOnlyJJ,$-$0.766,"round 04 rss_fits.csv, n=16 mean (rho-only)"
+ErOneRhoOnlyEC,$-$0.696,"round 04 rss_fits.csv, n=16 mean (rho-only)"
+ErOneExDate,29~July 2022,session 20
+ErOneExOwnLoss,0.0125,fits.csv idx 20 n16 CE loss
+ErOneExExactLoss,5.41,exact.csv idx 20 loss
+ErOneExFineLoss,2.51,fits.csv idx 20 n128 CE loss
+ErOneExRho,$-$0.80,exact.csv idx 20 rho
+ErOneExRhoFine,$-$0.99,fits.csv idx 20 n128 CE rho
+ErOneRELPBias,$+$0.0014,extrapolation.csv
+ErOneRELPMat,9,extrapolation.csv
+ErOneRawLPMat,14,extrapolation.csv
+ErOneRELPMAE,0.0095,extrapolation.csv
+ErOneRawLPMAE,0.0092,extrapolation.csv
+ErOneRECEBias,$+$0.0001,extrapolation.csv
+ErOneRECEMat,10,extrapolation.csv
+ErOneRawCEMat,14,extrapolation.csv
+ErOneRECEMAE,0.0088,extrapolation.csv
+ErOneRawCEMAE,0.0074,extrapolation.csv
+ErOneTrigSensLP,0.57,refinement_trigger.csv
+ErOneTrigSensCE,0.53,refinement_trigger.csv
+ErOneRefDiffPts,0.0005,er1_verify/ref_shard*.csv
+ErOneRefRhoMax,8.2,er1_verify ref: max |d_rho| x 1e5
+ErOneBranchN,"3,200",branch_check.json
+ErOneBranchMin,1.00002,branch_check.json
+RefRateMedian,0.80,"conv_study.npy: local rate (128,256,512), median over strikes"
+RefRichAgree,5.4,"|R(64,128)-R(256,512)| x 1e7"
+RefRawFiveTwelve,4.4,"|P_512 - R(256,512)| x 1e6"
+RefRawNinetySix,1.7,"|P_96 - R(256,512)| x 1e5"
+RefArchErr,1.06,"|archived M192 - R(64,128)| x 1e5, E1 cell"
+RefArchRho,$-$0.69949,rho fitted by exact pricer to archived training targets
+RefScoreErr,1.4,order-96 scoring surface minus exact x 1e5
+VFourLPFine,0.084,v4_engine_convergence_s64.csv
+VFourCEFine,0.074,v4_engine_convergence_s64.csv
+VFourJJFine,0.060,v4_engine_convergence_s64.csv
+VFourZMax,1.9,v4: max |z| left-point and CE at n=512
+VFourJJZ,3.5,v4: Jensen-J |z| at n=512
+SplitRevSixteen,35/35,strike_splits_rescored_summary.csv
+SplitPairsSixteen,270/280,strike_splits_rescored_summary.csv
+SplitDiffSixteen,0.000307,strike_splits_rescored_summary.csv
+SplitHalfSixteen,0.000057,strike_splits_rescored_summary.csv
+SplitRevOneTwentyEight,35/35,strike_splits_rescored_summary.csv
+SplitPairsOneTwentyEight,223/280,strike_splits_rescored_summary.csv
+SplitDiffOneTwentyEight,0.000068,strike_splits_rescored_summary.csv
+SplitHalfOneTwentyEight,0.000044,strike_splits_rescored_summary.csv
+ErTwoSessions,65,outputs/er2/hypotheses.json
+ErTwoHist,64,outputs/er2/hypotheses.json
+ErTwoInterior,57,outputs/er2/hypotheses.json
+ErTwoBound,7,outputs/er2/hypotheses.json
+ErTwoHeldout,456,8 held-out quotes per interior session
+ErTwoBand,0.0404,outputs/er2/hypotheses.json
+ErTwoRefMed,0.0037,outputs/er2/hypotheses.json
+ErTwoRefMax,0.0884,outputs/er2/hypotheses.json
+ErTwoRefShare,9,median |rho256-rho128| as % of median 1.96 se_ref
+ErTwoGenericStarts,1,outputs/er2/hypotheses.json
+ErTwoFiveTwelveN,8,reference_512_check.csv
+ErTwoFiveTwelveMax,0.0126,max |rho512-rho256|
+ErTwoFiveTwelveMed,0.0065,median |rho512-rho256|
+ErTwoFiveTwelveRatio,1.15,max |rho512-rho256| / se_ref
+ErTwoOneTwentyEightMedSub,0.0017,median |rho256-rho128| on the 512 sessions
+ErTwoFiveTwelveBound,3,512-check sessions with a fit on the correlation bound
+ErTwoFiveTwelveMaxInt,0.0070,max |rho512-rho256| on 512-check sessions off the bound
+ErTwoTwinLPSixteen,$-$0.0708,outputs/er2/summary.csv
+ErTwoMktLPSixteen,$-$0.0714,outputs/er2/summary.csv
+ErTwoMatLPSixteen,70.2,outputs/er2/summary.csv
+ErTwoTwinLPThirtyTwo,$-$0.0361,outputs/er2/summary.csv
+ErTwoMktLPThirtyTwo,$-$0.0372,outputs/er2/summary.csv
+ErTwoMatLPThirtyTwo,49.1,outputs/er2/summary.csv
+ErTwoTwinLPSixtyFour,$-$0.0159,outputs/er2/summary.csv
+ErTwoMktLPSixtyFour,$-$0.0177,outputs/er2/summary.csv
+ErTwoMatLPSixtyFour,24.6,outputs/er2/summary.csv
+ErTwoOwnMAELP,0.189,outputs/er2/summary.csv
+ErTwoRepMAELP,0.566,outputs/er2/summary.csv
+ErTwoOwnInLP,340,outputs/er2/summary.csv
+ErTwoRepInLP,159,outputs/er2/summary.csv
+ErTwoBlindLP,70,outputs/er2/summary.csv
+ErTwoTwinCESixteen,$-$0.0288,outputs/er2/summary.csv
+ErTwoMktCESixteen,$-$0.0300,outputs/er2/summary.csv
+ErTwoMatCESixteen,33.3,outputs/er2/summary.csv
+ErTwoTwinCEThirtyTwo,$-$0.0148,outputs/er2/summary.csv
+ErTwoMktCEThirtyTwo,$-$0.0163,outputs/er2/summary.csv
+ErTwoMatCEThirtyTwo,19.3,outputs/er2/summary.csv
+ErTwoTwinCESixtyFour,$-$0.0053,outputs/er2/summary.csv
+ErTwoMktCESixtyFour,$-$0.0073,outputs/er2/summary.csv
+ErTwoMatCESixtyFour,10.5,outputs/er2/summary.csv
+ErTwoOwnMAECE,0.189,outputs/er2/summary.csv
+ErTwoRepMAECE,0.415,outputs/er2/summary.csv
+ErTwoOwnInCE,340,outputs/er2/summary.csv
+ErTwoRepInCE,216,outputs/er2/summary.csv
+ErTwoBlindCE,33,outputs/er2/summary.csv
+ErTwoTwinJJSixteen,$+$0.0040,outputs/er2/summary.csv
+ErTwoMktJJSixteen,$-$0.0040,outputs/er2/summary.csv
+ErTwoMatJJSixteen,15.8,outputs/er2/summary.csv
+ErTwoTwinJJThirtyTwo,$+$0.0092,outputs/er2/summary.csv
+ErTwoMktJJThirtyTwo,$+$0.0032,outputs/er2/summary.csv
+ErTwoMatJJThirtyTwo,12.3,outputs/er2/summary.csv
+ErTwoTwinJJSixtyFour,$+$0.0110,outputs/er2/summary.csv
+ErTwoMktJJSixtyFour,$+$0.0059,outputs/er2/summary.csv
+ErTwoMatJJSixtyFour,12.3,outputs/er2/summary.csv
+ErTwoOwnMAEJJ,0.142,outputs/er2/summary.csv
+ErTwoRepMAEJJ,0.565,outputs/er2/summary.csv
+ErTwoOwnInJJ,370,outputs/er2/summary.csv
+ErTwoRepInJJ,128,outputs/er2/summary.csv
+ErTwoBlindJJ,16,outputs/er2/summary.csv
+ErTwoTwinHYSixteen,$-$0.0663,outputs/er2/summary.csv
+ErTwoMktHYSixteen,$-$0.0671,outputs/er2/summary.csv
+ErTwoMatHYSixteen,66.7,outputs/er2/summary.csv
+ErTwoTwinHYThirtyTwo,$-$0.0339,outputs/er2/summary.csv
+ErTwoMktHYThirtyTwo,$-$0.0373,outputs/er2/summary.csv
+ErTwoMatHYThirtyTwo,45.6,outputs/er2/summary.csv
+ErTwoTwinHYSixtyFour,$-$0.0201,outputs/er2/summary.csv
+ErTwoMktHYSixtyFour,$-$0.0201,outputs/er2/summary.csv
+ErTwoMatHYSixtyFour,26.3,outputs/er2/summary.csv
+ErTwoOwnMAEHY,0.224,outputs/er2/summary.csv
+ErTwoRepMAEHY,0.585,outputs/er2/summary.csv
+ErTwoOwnInHY,304,outputs/er2/summary.csv
+ErTwoRepInHY,144,outputs/er2/summary.csv
+ErTwoBlindHY,65,outputs/er2/summary.csv
+ErTwoCERedHYMin,56,summary.csv twin: 1 - |CE|/|base| over grids
+ErTwoCERedHYMax,74,summary.csv twin: 1 - |CE|/|base| over grids
+ErTwoCERedLPMin,59,summary.csv twin: 1 - |CE|/|base| over grids
+ErTwoCERedLPMax,67,summary.csv twin: 1 - |CE|/|base| over grids
+ErTwoBdN,7,reference.csv: historical sessions with reference fit on a bound
+ErTwoBdOwnMAELP,0.386,"fits.csv bound stratum, LP n=16 market own_mae"
+ErTwoBdRepMAELP,0.601,"fits.csv bound stratum, LP n=16 market ref_mae"
+ErTwoBdRefMAE,0.369,reference.csv bound stratum heldout_mae
+ErTwoRefMAE,0.150,"reference.csv heldout_mae, interior"
+ErTwoRefIn,364,"reference.csv heldout_inside, interior"
+ErTwoMaxShift,0.16,fits.csv market interior: max |d_rho|
+ErTwoLossShareCE,42,fits.csv: engine n=16 training loss below reference loss
+ErTwoLossShareHY,49,fits.csv: engine n=16 training loss below reference loss
+ErTwoLossShareLP,53,fits.csv: engine n=16 training loss below reference loss
+ErTwoExploited,9,outputs/er2/hypotheses.json
+ErTwoOverlap,0,outputs/er2/hypotheses.json
+ErTwoEROneIn,5,outputs/er2/hypotheses.json
+ErTwoHypP,1.000,outputs/er2/hypotheses.json
+ErTwoAgreeMax,0.0006,outputs/er2/hypotheses.json
+ErTwoExplRhoLo,$-$0.99,reference rho on R4 exploited sessions (most negative)
+ErTwoExplRhoHi,$-$0.83,reference rho on R4 exploited sessions (least negative)
+ErTwoOtherRhoMed,$-$0.69,median reference rho on the other interior sessions
+ErThreeSecMin,0.84,diagnostic.csv n=32: min sens/spec
+ErThreeAltSensCE,0.84,"diagnostic.csv a=0.8, n=16"
+ErThreeAltSpecHY,0.63,"diagnostic.csv a=0.8, n=16"
+ErThreeFPHYSteep,4,hybrid false alarms (n=16) on R4 exploited sessions
+ErThreeSensLP,0.95,outputs/er2/hypotheses.json
+ErThreeSpecLP,0.94,outputs/er2/hypotheses.json
+ErThreeTPLP,38,outputs/er2/hypotheses.json
+ErThreeMatNLP,40,outputs/er2/hypotheses.json
+ErThreeFPLP,1,outputs/er2/hypotheses.json
+ErThreeNonNLP,17,outputs/er2/hypotheses.json
+ErThreeSensCE,0.79,outputs/er2/hypotheses.json
+ErThreeSpecCE,0.97,outputs/er2/hypotheses.json
+ErThreeTPCE,15,outputs/er2/hypotheses.json
+ErThreeMatNCE,19,outputs/er2/hypotheses.json
+ErThreeFPCE,1,outputs/er2/hypotheses.json
+ErThreeNonNCE,38,outputs/er2/hypotheses.json
+ErThreeSensJJ,1.00,outputs/er2/hypotheses.json
+ErThreeSpecJJ,1.00,outputs/er2/hypotheses.json
+ErThreeTPJJ,9,outputs/er2/hypotheses.json
+ErThreeMatNJJ,9,outputs/er2/hypotheses.json
+ErThreeFPJJ,0,outputs/er2/hypotheses.json
+ErThreeNonNJJ,48,outputs/er2/hypotheses.json
+ErThreeSensHY,0.92,outputs/er2/hypotheses.json
+ErThreeSpecHY,0.68,outputs/er2/hypotheses.json
+ErThreeTPHY,35,outputs/er2/hypotheses.json
+ErThreeMatNHY,38,outputs/er2/hypotheses.json
+ErThreeFPHY,6,outputs/er2/hypotheses.json
+ErThreeNonNHY,19,outputs/er2/hypotheses.json
+ErThreeSeRatioLo,0.77,outputs/er2/hypotheses.json
+ErThreeSeRatioMed,0.98,outputs/er2/hypotheses.json
+ErThreeSeRatioHi,1.23,outputs/er2/hypotheses.json
+ErTwoRawThirtyTwoLPMAE,0.0372,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoLPBias,$-$0.0372,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoLPMat,28,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourLPMAE,0.0190,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourLPBias,$-$0.0177,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourLPMat,14,outputs/er2/extrapolation.csv
+ErTwoRELPMAE,0.0123,outputs/er2/extrapolation.csv
+ErTwoRELPBias,$-$0.0030,outputs/er2/extrapolation.csv
+ErTwoRELPMat,5,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoCEMAE,0.0164,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoCEBias,$-$0.0163,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoCEMat,11,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourCEMAE,0.0102,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourCEBias,$-$0.0073,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourCEMat,6,outputs/er2/extrapolation.csv
+ErTwoRECEMAE,0.0120,outputs/er2/extrapolation.csv
+ErTwoRECEBias,$-$0.0026,outputs/er2/extrapolation.csv
+ErTwoRECEMat,4,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoJJMAE,0.0149,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoJJBias,$+$0.0032,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoJJMat,7,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourJJMAE,0.0128,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourJJBias,$+$0.0059,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourJJMat,7,outputs/er2/extrapolation.csv
+ErTwoREJJMAE,0.0206,outputs/er2/extrapolation.csv
+ErTwoREJJBias,$+$0.0104,outputs/er2/extrapolation.csv
+ErTwoREJJMat,7,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoHYMAE,0.0373,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoHYBias,$-$0.0373,outputs/er2/extrapolation.csv
+ErTwoRawThirtyTwoHYMat,26,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourHYMAE,0.0218,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourHYBias,$-$0.0201,outputs/er2/extrapolation.csv
+ErTwoRawSixtyFourHYMat,15,outputs/er2/extrapolation.csv
+ErTwoREHYMAE,0.0287,outputs/er2/extrapolation.csv
+ErTwoREHYBias,$-$0.0075,outputs/er2/extrapolation.csv
+ErTwoREHYMat,7,outputs/er2/extrapolation.csv
+ErOneMatCountLP,67,summary.csv market n=16 material count
+ErOneBeyondMCLP,63,summary.csv market n=16 material beyond MC
+ErOneMatCountCE,47,summary.csv market n=16 material count
+ErOneBeyondMCCE,42,summary.csv market n=16 material beyond MC
+ErTwoMatCountLP,40,summary.csv market n=16 material count
+ErTwoBeyondMCLP,37,summary.csv market n=16 material beyond MC
+ErTwoMatCountHY,38,summary.csv market n=16 material count
+ErTwoBeyondMCHY,31,summary.csv market n=16 material beyond MC
+ErTwoMatCountCE,19,summary.csv market n=16 material count
+ErTwoBeyondMCCE,17,summary.csv market n=16 material beyond MC
+ErTwoBelowSteep,65,"fits.csv: engine fits with loss below reference, steep-smile"
+ErTwoBelowOther,58,"fits.csv: engine fits with loss below reference, other sessions"
+ErTwoRefBoundExcl,4,reference.csv: interior sessions whose n=128 refit is on a bound
+ErTwoRefUsed,53,reference.csv: interior sessions used post hoc
+ErTwoRefMeanDiff,$+$0.0030,"reference.csv: rho - rho_128 (interior, 128-step refit off the bounds), post-hoc"
+ErTwoRefT,3.9,"reference.csv: rho - rho_128 (interior, 128-step refit off the bounds), post-hoc"
+ErTwoRefPos,36,"reference.csv: rho - rho_128 (interior, 128-step refit off the bounds), post-hoc"
+ErTwoRefNoise,0.0026,"median |d| expected from two independent 32,768-path fits (normal)"
+ErTwoMktRRLPSixteen,$-$0.0768,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRLPSixteen,75.5,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKLPSixteen,75.5,material share vs rho_256 on the same sessions
+ErTwoMktRRLPThirtyTwo,$-$0.0411,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRLPThirtyTwo,50.9,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKLPThirtyTwo,52.8,material share vs rho_256 on the same sessions
+ErTwoMktRRLPSixtyFour,$-$0.0202,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRLPSixtyFour,28.3,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKLPSixtyFour,26.4,material share vs rho_256 on the same sessions
+ErTwoMktRRCESixteen,$-$0.0324,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRCESixteen,37.7,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKCESixteen,35.8,material share vs rho_256 on the same sessions
+ErTwoMktRRCEThirtyTwo,$-$0.0187,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRCEThirtyTwo,24.5,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKCEThirtyTwo,20.8,material share vs rho_256 on the same sessions
+ErTwoMktRRCESixtyFour,$-$0.0092,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRCESixtyFour,15.1,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKCESixtyFour,11.3,material share vs rho_256 on the same sessions
+ErTwoMktRRJJSixteen,$-$0.0045,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRJJSixteen,18.9,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKJJSixteen,17.0,material share vs rho_256 on the same sessions
+ErTwoMktRRJJThirtyTwo,$+$0.0037,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRJJThirtyTwo,17.0,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKJJThirtyTwo,13.2,material share vs rho_256 on the same sessions
+ErTwoMktRRJJSixtyFour,$+$0.0049,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRJJSixtyFour,11.3,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKJJSixtyFour,13.2,material share vs rho_256 on the same sessions
+ErTwoMktRRHYSixteen,$-$0.0774,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRHYSixteen,71.7,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKHYSixteen,71.7,material share vs rho_256 on the same sessions
+ErTwoMktRRHYThirtyTwo,$-$0.0419,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRHYThirtyTwo,50.9,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKHYThirtyTwo,49.1,material share vs rho_256 on the same sessions
+ErTwoMktRRHYSixtyFour,$-$0.0227,market shift vs 2 rho_256 - rho_128
+ErTwoMatRRHYSixtyFour,30.2,material share vs 2 rho_256 - rho_128 (sessions with 128-step refit off the bounds)
+ErTwoMatOKHYSixtyFour,28.3,material share vs rho_256 on the same sessions
+ErOneTrigScaledSensLP,0.94,er1 fits: post-hoc scaled trigger (se_ref)
+ErOneTrigScaledSpecLP,0.84,er1 fits: post-hoc scaled trigger (se_ref)
+ErOneTrigScaledSensCE,0.94,er1 fits: post-hoc scaled trigger (se_ref)
+ErOneTrigScaledSpecCE,0.94,er1 fits: post-hoc scaled trigger (se_ref)
+ErOneBdN,16,outputs/er1/summary.csv (bound)
+ErOneBdOwnMAE,0.180,outputs/er1/summary.csv (bound)
+ErOneBdRepMAE,1.226,outputs/er1/summary.csv (bound)
+ErOneBdExactMAE,0.368,outputs/er1/summary.csv (bound)
+ErOneBdHits,13,outputs/er1/summary.csv (bound)
+ErOneCboeLoss,13.79,er1/er2 Cboe rows
+ErOneCboeLPLoss,11.76,er1/er2 Cboe rows
+ErOneCboeSigma,0.0915,er1/er2 Cboe rows
+ErOneCboeLPSigma,0.1068,er1/er2 Cboe rows
+ErOneCboeNu,0.1530,er1/er2 Cboe rows
+ErOneCboeLPNu,0.1345,er1/er2 Cboe rows
+ErOneCboeExactMAE,0.690,er1/er2 Cboe rows
+ErOneCboeOwnMAE,0.664,er1/er2 Cboe rows
+ErOneCboeRepMAE,0.981,er1/er2 Cboe rows
+ErTwoCboeRho,$-$0.714,er1/er2 Cboe rows
+ErTwoCboeLoss,0.07,er1/er2 Cboe rows
+ErOneRepSDRawLP,0.0084,"er1 replicates.csv (twin, interior): median per-session SD over 8 single-bank fits"
+ErOneRepSDRELP,0.0185,"er1 replicates.csv (twin, interior): median per-session SD over 8 single-bank fits"
+ErOneRepSDRatioLP,2.2,"er1 replicates.csv (twin, interior): median per-session SD over 8 single-bank fits"
+ErOneRepSDRawCE,0.0084,"er1 replicates.csv (twin, interior): median per-session SD over 8 single-bank fits"
+ErOneRepSDRECE,0.0181,"er1 replicates.csv (twin, interior): median per-session SD over 8 single-bank fits"
+ErOneRepSDRatioCE,2.1,"er1 replicates.csv (twin, interior): median per-session SD over 8 single-bank fits"
+ErThreeExDate,26~July 2022,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExRhoSixteen,-0.836,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExRhoThirtyTwo,-0.789,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExSeOwn,0.0147,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExStat,0.094,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExThr,0.0288,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExRhoRef,-0.741,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExSeRef,0.0162,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExShift,0.095,"fits.csv/reference.csv session 17, hybrid, median detected fit"
+ErThreeExMatThr,0.0318,"fits.csv/reference.csv session 17, hybrid, median detected fit"
